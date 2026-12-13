@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="flc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker>
+    <pattern id="mate" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#2b2b2b"/><path d="M0,8 L8,0" stroke="#3a3a3a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1400" height="1010" fill="#fafaf7"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#222">Caja holográfica para MRAnalyzer · esquema v0</text>
+  <text x="40" y="66" fill="#666">Pirámide de 4 caras (fantasma de Pepper) · pantalla de 7" en la tapa, boca abajo · conectada al PC por cable · medidas provisionales en mm</text>
+
+  <!-- ============ PANEL 1: CORTE LATERAL ============ -->
+  <text x="40" y="104" font-size="16" font-weight="700" fill="#222">① Corte lateral</text>
+  <!-- tapa -->
+  <rect x="60" y="120" width="468" height="65" fill="#3b3b3b" stroke="#111" stroke-width="2"/>
+  <rect x="200" y="132" width="190" height="26" fill="#2f6f3e" stroke="#163"/>
+  <text x="295" y="149" fill="#fff" font-size="11" text-anchor="middle">controladora HDMI/USB</text>
+  <rect x="80" y="170" width="428" height="15" fill="#111" stroke="#000"/>
+  <rect x="98" y="182" width="392" height="3" fill="#6cf"/>
+  <!-- cuerpo -->
+  <rect x="60" y="185" width="468" height="247" fill="url(#mate)" stroke="#111" stroke-width="2"/>
+  <!-- ventanas -->
+  <rect x="56" y="192" width="8" height="120" fill="#7a8a99" opacity=".85"/>
+  <rect x="524" y="192" width="8" height="120" fill="#7a8a99" opacity=".85"/>
+  <!-- piramide -->
+  <polygon points="182,185 281,284 307,284 406,185" fill="#9fe3ff" opacity=".12"/>
+  <line x1="182" y1="185" x2="281" y2="284" stroke="#4cc9f0" stroke-width="3"/>
+  <line x1="406" y1="185" x2="307" y2="284" stroke="#4cc9f0" stroke-width="3"/>
+  <line x1="281" y1="284" x2="307" y2="284" stroke="#4cc9f0" stroke-width="2"/>
+  <!-- holograma virtual -->
+  <ellipse cx="294" cy="238" rx="17" ry="27" fill="#ff6b6b" opacity=".85"/>
+  <ellipse cx="294" cy="238" rx="17" ry="27" fill="none" stroke="#fff" stroke-dasharray="3 3"/>
+  <!-- rayo -->
+  <path d="M380,186 L380,211 L600,211" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#flc)"/>
+  <!-- ojo -->
+  <g transform="translate(620,211)"><path d="M-14,0 Q0,-11 14,0 Q0,11 -14,0z" fill="#fff" stroke="#333"/><circle r="4" fill="#333"/></g>
+  <text x="578" y="232" fill="#e8590c" font-size="11" text-anchor="middle">luz reflejada</text>
+  <!-- base -->
+  <rect x="60" y="432" width="468" height="78" fill="#4a4a4a" stroke="#111" stroke-width="2"/>
+  <rect x="440" y="470" width="88" height="14" fill="#222"/>
+  <text x="430" y="481" fill="#ddd" font-size="11" text-anchor="end">canal de cables →</text>
+  <!-- cotas -->
+  <line x1="548" y1="120" x2="548" y2="510" stroke="#444" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="556" y="320" fill="#222" font-weight="700">150</text>
+  <line x1="60" y1="530" x2="528" y2="530" stroke="#444" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="294" y="548" text-anchor="middle" fill="#222" font-weight="700">≈ 180</text>
+  <line x1="182" y1="300" x2="406" y2="300" stroke="#4cc9f0" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="294" y="316" text-anchor="middle" fill="#1d7fa6" font-size="12">base pirámide 86 · alto 38 · 45°</text>
+  <!-- etiquetas numeradas -->
+  <g font-size="12" font-weight="700" fill="#fff">
+    <circle cx="44" cy="150" r="11" fill="#e8590c"/><text x="44" y="154" text-anchor="middle">1</text>
+    <circle cx="44" cy="178" r="11" fill="#e8590c"/><text x="44" y="182" text-anchor="middle">2</text>
+    <circle cx="160" cy="214" r="11" fill="#e8590c"/><text x="160" y="218" text-anchor="middle">3</text>
+    <circle cx="44" cy="380" r="11" fill="#e8590c"/><text x="44" y="384" text-anchor="middle">4</text>
+    <circle cx="44" cy="252" r="11" fill="#e8590c"/><text x="44" y="256" text-anchor="middle">5</text>
+    <circle cx="110" cy="400" r="11" fill="#e8590c"/><text x="110" y="404" text-anchor="middle">6</text>
+    <circle cx="44" cy="471" r="11" fill="#e8590c"/><text x="44" y="475" text-anchor="middle">7</text>
+  </g>
+  <text x="294" y="365" text-anchor="middle" fill="#bbb" font-size="12">interior negro mate</text>
+  <text x="294" y="381" text-anchor="middle" fill="#bbb" font-size="12">(el holograma se ve sobre este fondo)</text>
+  <text x="330" y="240" fill="#fff" font-size="11">imagen virtual</text>
+  <text x="330" y="254" fill="#fff" font-size="11">«flotando»</text>
+
+  <!-- ============ PANEL 2: PANTALLA VISTA DESDE ABAJO ============ -->
+  <text x="680" y="104" font-size="16" font-weight="700" fill="#222">② Imagen en la pantalla (vista desde abajo)</text>
+  <rect x="680" y="125" width="363" height="220" rx="8" fill="#555" stroke="#222" stroke-width="2"/>
+  <rect x="692" y="140" width="339" height="189" fill="#000"/>
+  <!-- cuadrado util 189 -->
+  <rect x="767" y="140" width="189" height="189" fill="none" stroke="#4cc9f0" stroke-dasharray="5 4"/>
+  <line x1="767" y1="140" x2="956" y2="329" stroke="#4cc9f0" stroke-width=".8" opacity=".6"/>
+  <line x1="956" y1="140" x2="767" y2="329" stroke="#4cc9f0" stroke-width=".8" opacity=".6"/>
+  <rect x="855" y="228" width="13" height="13" fill="none" stroke="#4cc9f0"/>
+  <!-- 4 vistas -->
+  <g fill="#ff6b6b">
+    <ellipse cx="861" cy="178" rx="13" ry="19"/>
+    <ellipse cx="861" cy="291" rx="13" ry="19"/>
+    <ellipse cx="805" cy="234" rx="19" ry="13"/>
+    <ellipse cx="918" cy="234" rx="19" ry="13"/>
+  </g>
+  <g font-size="11" fill="#fff" text-anchor="middle">
+    <text x="861" y="157">FRENTE 0°</text>
+    <text x="861" y="323">ATRÁS 180°</text>
+    <text x="800" y="268">IZQ. 270°</text>
+    <text x="925" y="268">DER. 90°</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="680" y="368">• Zona útil: 86×86 mm (600×600 px) del panel 1024×600.</text>
+    <text x="680" y="386">• Cada triángulo = una vista del mismo modelo, girando la cámara</text>
+    <text x="692" y="402">0/90/180/270° alrededor del eje vertical.</text>
+    <text x="680" y="420">• Imagen en espejo y fondo negro puro (el negro no se refleja:</text>
+    <text x="692" y="436">solo se ve el órgano «flotando»).</text>
+    <text x="680" y="454">• Las bandas laterales de la pantalla quedan negras (o con datos).</text>
+  </g>
+
+  <!-- vista planta pequeña: desde donde se mira -->
+  <text x="680" y="500" font-size="14" font-weight="700" fill="#222">Planta:</text><text x="680" y="518" font-size="13" fill="#444">se ve desde</text><text x="680" y="534" font-size="13" fill="#444">4 lados</text>
+  <rect x="760" y="505" width="160" height="110" fill="#3b3b3b" stroke="#111"/>
+  <rect x="797" y="517" width="86" height="86" fill="#000" stroke="#4cc9f0"/>
+  <line x1="797" y1="517" x2="883" y2="603" stroke="#4cc9f0"/><line x1="883" y1="517" x2="797" y2="603" stroke="#4cc9f0"/>
+  <g stroke="#e8590c" stroke-width="2" marker-end="url(#flc)">
+    <line x1="840" y1="650" x2="840" y2="622"/><line x1="840" y1="478" x2="840" y2="500"/>
+    <line x1="726" y1="560" x2="752" y2="560"/><line x1="960" y1="560" x2="928" y2="560"/>
+  </g>
+  <text x="848" y="650" fill="#e8590c" font-size="11">público</text>
+
+  <!-- ============ PANEL 3: PIEZAS ============ -->
+  <text x="1080" y="104" font-size="16" font-weight="700" fill="#222">③ Piezas</text>
+  <g font-size="12.5" fill="#222">
+    <g font-weight="700" fill="#fff" font-size="12">
+      <circle cx="1090" cy="128" r="10" fill="#e8590c"/><text x="1090" y="132" text-anchor="middle">1</text>
+      <circle cx="1090" cy="176" r="10" fill="#e8590c"/><text x="1090" y="180" text-anchor="middle">2</text>
+      <circle cx="1090" cy="224" r="10" fill="#e8590c"/><text x="1090" y="228" text-anchor="middle">3</text>
+      <circle cx="1090" cy="288" r="10" fill="#e8590c"/><text x="1090" y="292" text-anchor="middle">4</text>
+      <circle cx="1090" cy="336" r="10" fill="#e8590c"/><text x="1090" y="340" text-anchor="middle">5</text>
+      <circle cx="1090" cy="384" r="10" fill="#e8590c"/><text x="1090" y="388" text-anchor="middle">6</text>
+      <circle cx="1090" cy="432" r="10" fill="#e8590c"/><text x="1090" y="436" text-anchor="middle">7</text>
+    </g>
+    <text x="1108" y="132" font-weight="700">Tapa</text><text x="1108" y="148" fill="#555">impresa en PETG/PLA negro;</text><text x="1108" y="162" fill="#555">aloja pantalla y controladora</text>
+    <text x="1108" y="180" font-weight="700">Pantalla 7" 1024×600</text><text x="1108" y="196" fill="#555">HDMI + USB (2º monitor del PC),</text><text x="1108" y="210" fill="#555">boca abajo</text>
+    <text x="1108" y="228" font-weight="700">Pirámide de 4 caras</text><text x="1108" y="244" fill="#555">acrílico/PETG transparente 1 mm,</text><text x="1108" y="258" fill="#555">caras a 45°, marco impreso</text><text x="1108" y="272" fill="#555">(opcional: lámina semiespejo)</text>
+    <text x="1108" y="292" font-weight="700">Cuerpo</text><text x="1108" y="308" fill="#555">impreso, 4 ventanas, encaja la tapa</text><text x="1108" y="322" fill="#555">por imanes o pestañas</text>
+    <text x="1108" y="340" font-weight="700">Ventanas</text><text x="1108" y="356" fill="#555">acrílico ahumado 2 mm: oscurece</text><text x="1108" y="370" fill="#555">el fondo, mejora el contraste</text>
+    <text x="1108" y="388" font-weight="700">Interior negro mate</text><text x="1108" y="404" fill="#555">pintura mate o vinilo de terciopelo</text><text x="1108" y="418" fill="#555">negro (clave para el efecto)</text>
+    <text x="1108" y="436" font-weight="700">Base</text><text x="1108" y="452" fill="#555">canal para cables HDMI y USB,</text><text x="1108" y="466" fill="#555">pies de goma</text>
+  </g>
+
+  <!-- ============ PANEL 4: FLUJO DE DATOS ============ -->
+  <line x1="40" y1="690" x2="1360" y2="690" stroke="#ddd"/>
+  <text x="40" y="722" font-size="16" font-weight="700" fill="#222">④ Sincronización con MRAnalyzer</text>
+  <g font-size="12.5">
+    <rect x="40" y="745" width="230" height="96" rx="10" fill="#e7f1ff" stroke="#3b6fb6"/>
+    <text x="155" y="770" text-anchor="middle" font-weight="700">MRAnalyzer (PC)</text>
+    <text x="155" y="790" text-anchor="middle" fill="#333">visor3d.js: modelo +</text>
+    <text x="155" y="806" text-anchor="middle" fill="#333">cámara OrbitControls</text>
+    <text x="155" y="824" text-anchor="middle" fill="#666" font-size="11">(lo que mueves con el ratón)</text>
+
+    <rect x="320" y="745" width="290" height="96" rx="10" fill="#e9f8ee" stroke="#2f8f4e"/>
+    <text x="465" y="770" text-anchor="middle" font-weight="700">Ventana «Holograma»</text>
+    <text x="465" y="790" text-anchor="middle" fill="#333">pywebview a pantalla completa en</text>
+    <text x="465" y="806" text-anchor="middle" fill="#333">el 2º monitor · 4 cámaras giradas</text>
+    <text x="465" y="824" text-anchor="middle" fill="#666" font-size="11">copia la orientación en cada fotograma</text>
+
+    <rect x="680" y="745" width="210" height="96" rx="10" fill="#f3f3f3" stroke="#555"/>
+    <text x="785" y="770" text-anchor="middle" font-weight="700">Pantalla 7" en la tapa</text>
+    <text x="785" y="790" text-anchor="middle" fill="#333">60 fps, sin firmware</text>
+    <text x="785" y="806" text-anchor="middle" fill="#333">USB: alimentación</text>
+    <text x="785" y="822" text-anchor="middle" fill="#333">HDMI: imagen</text>
+
+    <rect x="960" y="745" width="180" height="96" rx="10" fill="#e6f8fd" stroke="#1d7fa6"/>
+    <text x="1050" y="770" text-anchor="middle" font-weight="700">Pirámide 45°</text>
+    <text x="1050" y="790" text-anchor="middle" fill="#333">cada cara refleja</text>
+    <text x="1050" y="806" text-anchor="middle" fill="#333">su vista hacia</text>
+    <text x="1050" y="822" text-anchor="middle" fill="#333">un lado</text>
+
+    <rect x="1200" y="745" width="160" height="96" rx="10" fill="#fff1e8" stroke="#e8590c"/>
+    <text x="1280" y="785" text-anchor="middle" font-weight="700">Público</text>
+    <text x="1280" y="805" text-anchor="middle" fill="#333">4 lados</text>
+  </g>
+  <g stroke="#444" stroke-width="2" marker-end="url(#fl)">
+    <line x1="272" y1="793" x2="316" y2="793"/><line x1="612" y1="793" x2="676" y2="793"/>
+    <line x1="892" y1="793" x2="956" y2="793"/><line x1="1142" y1="793" x2="1196" y2="793"/>
+  </g>
+  <text x="644" y="785" text-anchor="middle" font-size="11" fill="#444">cable</text>
+
+  <!-- ruta B -->
+  <rect x="320" y="880" width="700" height="80" rx="10" fill="none" stroke="#999" stroke-dasharray="6 5"/>
+  <text x="335" y="905" font-weight="700" fill="#666">Ruta B (alternativa «caja inteligente»):</text>
+  <text x="335" y="925" fill="#666">el motor de MRAnalyzer envía JPEG por USB → ESP32-P4 con 7" (decodifica JPEG por hardware).</text>
+  <text x="335" y="943" fill="#666">Un solo cable USB-C, pero ~15–25 fps y una pantalla IPS (negro grisáceo). Requiere firmware.</text>
+  <path d="M465,843 L465,878" stroke="#999" stroke-dasharray="4 4" marker-end="url(#fl)"/>
+  <text x="40" y="990" fill="#888" font-size="11">v0 para iterar: si se quiere un holograma más grande, la pantalla de 10,1" (pirámide de 136 mm) sube la caja a ~230×160 mm de planta, con los mismos 150 mm de alto.</text>
+</svg>
