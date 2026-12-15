@@ -1,0 +1,25 @@
+Créditos de los datos anatómicos de demostración (carpeta modelos/)
+====================================================================
+
+Los modelos de la web NO son de pacientes de Additive 3D Engineering. Se generan con
+herramientas/generar_anatomia.py a partir de estos datos públicos:
+
+1) Cerebro (modelos/cerebro/)
+   Plantilla MNI ICBM 152 2009a (simétrica), McConnell Brain Imaging Centre.
+   Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre,
+   Montreal Neurological Institute, McGill University.
+   Permiso de uso, copia, modificación y distribución para cualquier fin y sin coste,
+   siempre que este aviso de copyright aparezca en todas las copias. Texto completo en
+   herramientas/COPYING-MNI.txt.
+   El tumor y el edema son simulados.
+
+2) Tórax (modelos/torax/)
+   Caso s0582 del "small subset" de TotalSegmentator (TAC de tórax anonimizado).
+   Wasserthal J. et al. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures
+   in CT Images. Radiology: Artificial Intelligence, 2023.
+   Datos: https://zenodo.org/records/10047263 (doi 10.5281/zenodo.10047263)
+   Licencia: Creative Commons Attribution 4.0 (CC BY 4.0).
+   Cambios: segmentaciones agrupadas por tejido, mallas por marching cubes y reducción de
+   polígonos, cortes reescalados. El nódulo pulmonar es simulado.
+
+La atribución también figura en la web, en Aviso legal > 5. Propiedad intelectual.

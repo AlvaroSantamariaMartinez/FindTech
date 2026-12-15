@@ -1,0 +1,45 @@
+# Configuración para Hostinger (Apache / LiteSpeed)
+
+# Siempre por HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # No servir archivos internos del proyecto
+  RewriteRule ^(CLAUDE\.md|LEEME\.txt|AUDITORIA\.md)$ - [F,L]
+  RewriteRule ^herramientas/ - [F,L]
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-Lpi/s57V8eCQldlXv6rQ+Gi9c5rtEmv1pdZ4Jxq2aJY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto:"
+</IfModule>
+
+# Caché: los CSS/JS llevan ?v=N en el enlace, así que pueden guardarse mucho tiempo
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/octet-stream "access plus 1 month"
+  ExpiresByType application/json "access plus 1 day"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/octet-stream image/svg+xml
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType application/javascript .js
+AddType application/octet-stream .bin

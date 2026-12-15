@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Additive 3D Engineering · Anatomía del paciente, impresa en 3D</title>
+  <meta name="description" content="Convertimos el TAC o la resonancia de cada paciente en una réplica exacta impresa en 3D con materiales que se comportan como el tejido humano. Real, única y repetible.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="canonical" href="https://3dd.es/">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icono.png">
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Additive 3D Engineering">
+  <meta property="og:title" content="Additive 3D Engineering · Anatomía del paciente, impresa en 3D">
+  <meta property="og:description" content="Biomodelos quirúrgicos impresos en 3D a partir del TAC o la resonancia de cada paciente.">
+  <meta property="og:url" content="https://3dd.es/">
+  <meta property="og:image" content="https://3dd.es/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fuentes alojadas en la propia web (no se envía la IP del visitante a terceros) -->
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css?v=14">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Additive 3D Engineering",
+    "url": "https://3dd.es/",
+    "logo": "https://3dd.es/img/logo.png",
+    "email": "info@3dd.es",
+    "description": "Biomodelos quirúrgicos impresos en 3D multimaterial a partir del TAC o la resonancia del paciente, para planificación, ensayo y formación."
+  }
+  </script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================================================
+     CABECERA
+     ============================================================ -->
+<header class="cabecera" id="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a href="#inicio" class="marca" aria-label="Additive 3D Engineering, inicio">
+      <img src="img/icono-80.png" alt="" width="40" height="40">
+      <span class="marca__texto">
+        <strong>ADDITIVE <em>3D</em></strong>
+        <small>ENGINEERING</small>
+      </span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <a href="#tecnologia">Tecnología</a>
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto" class="boton boton--rojo boton--peq">Contacto</a>
+    </nav>
+    <button class="menu__abrir" id="menuAbrir" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <span class="cabecera__progreso" id="progreso" aria-hidden="true"></span>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!-- ============================================================
+     PÁGINA · INICIO  (portada + cifras + idea + contacto)
+     ============================================================ -->
+<div class="pagina" id="inicio" data-titulo="Additive 3D Engineering · Anatomía del paciente, impresa en 3D">
+
+<!-- PORTADA -->
+<section class="portada" aria-labelledby="tituloInicio">
+  <div class="rejilla-fondo" aria-hidden="true"></div>
+  <div class="contenedor portada__fila">
+    <div class="portada__texto">
+      <p class="etiqueta"><span class="punto"></span>Biomodelos quirúrgicos · Impresión 3D multimaterial</p>
+      <h1 id="tituloInicio" tabindex="-1">Convertimos la imagen médica en <span class="degradado">anatomía que se puede tocar</span></h1>
+      <p class="portada__intro">
+        A partir del TAC o la resonancia de un paciente creamos una réplica exacta impresa en 3D,
+        con materiales que se comportan como el tejido humano. Un producto
+        <strong>real, único y repetible</strong> para ensayar la cirugía antes de entrar en quirófano.
+      </p>
+      <div class="portada__botones">
+        <a href="#laboratorio" class="boton boton--claro">Explorar el laboratorio</a>
+        <a href="#contacto" class="boton boton--borde">Hablar de un caso</a>
+      </div>
+    </div>
+
+    <!-- Comparador: arrastra para pasar de la resonancia al biomodelo (aprobado: no cambiar) -->
+    <div class="portada__visual">
+      <figure class="corte" id="corte" style="--pos: 50%">
+        <img class="corte__a" src="img/portada-resonancia.jpg" alt="Resonancia magnética cerebral" width="1100" height="1100" fetchpriority="high">
+        <img class="corte__b" src="img/portada-modelo.jpg" alt="Cerebro impreso en 3D con material similar al tejido" width="1100" height="1100">
+        <span class="corte__linea"><span class="corte__tirador" aria-hidden="true">‹ ›</span></span>
+        <input class="corte__rango" type="range" min="0" max="100" value="50" aria-label="Comparar resonancia y modelo impreso">
+        <figcaption class="corte__tag corte__tag--a">Resonancia</figcaption>
+        <figcaption class="corte__tag corte__tag--b">Biomodelo impreso</figcaption>
+      </figure>
+      <p class="portada__pista">← Arrastra para comparar →</p>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <ul class="cifras">
+      <li><b>1:1</b><span>Copia exacta de la anatomía del paciente</span></li>
+      <li><b>3</b><span>Materiales en un mismo modelo: piel, cartílago y hueso</span></li>
+      <li><b>∞</b><span>Repeticiones del mismo caso, siempre idénticas</span></li>
+      <li><b>RA</b><span>Realidad aumentada para ver lo que no se imprime</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section class="idea">
+  <div class="contenedor idea__fila">
+    <p class="idea__frase">Ningún cirujano debería practicar por primera vez <span>sobre su paciente.</span></p>
+    <p class="idea__texto">Cada anatomía es distinta. Por eso no fabricamos modelos genéricos: fabricamos
+      <strong>el caso concreto</strong> que se va a operar, para que el equipo pueda cortarlo,
+      suturarlo y repetirlo tantas veces como necesite antes del día de la intervención.</p>
+  </div>
+</section>
+
+<!-- CONTACTO (en la portada) -->
+<section class="contacto" aria-labelledby="tituloContactoInicio">
+  <div class="contenedor">
+    <div class="contacto__caja">
+      <div class="rejilla-fondo" aria-hidden="true"></div>
+      <p class="etiqueta">Contacto</p>
+      <h2 id="tituloContactoInicio">¿Tienes un caso que quieras ensayar antes de operar?</h2>
+      <p>Cuéntanos el procedimiento y te explicamos cómo convertir la imagen de tu paciente en un biomodelo.</p>
+      <div class="contacto__botones">
+        <a class="boton boton--claro boton--grande" href="#contacto">Escribirnos</a>
+        <a class="contacto__correo" href="mailto:info@3dd.es">o directamente a <b>info@3dd.es</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · TECNOLOGÍA  (pipeline MRAnalyzer)
+     ============================================================ -->
+<div class="pagina" id="tecnologia" hidden data-titulo="Tecnología · Del DICOM al biomodelo con MRAnalyzer"
+     data-descripcion="Así convertimos un TAC o una resonancia en un biomodelo: adquisición DICOM, segmentación, malla y materiales, fabricación multimaterial y ensayo.">
+<section class="seccion seccion--pagina">
+  <div class="rejilla-fondo" aria-hidden="true"></div>
+  <div class="contenedor">
+    <div class="cabeza">
+      <p class="etiqueta">Tecnología</p>
+      <h1 tabindex="-1">Del archivo DICOM al quirófano de ensayo</h1>
+      <p>Un proceso propio que une imagen médica, ingeniería de materiales y fabricación aditiva.
+        Todo pasa por <strong>MRAnalyzer</strong>, nuestro software: míralo trabajar en tiempo real.</p>
+    </div>
+
+    <!-- Render del pipeline: el visor de MRAnalyzer se monta dentro de #mraTecnologia -->
+    <div class="mra">
+      <div class="mra__marco" id="mraTecnologia">
+        <img class="mra__poster" src="img/render-mra-3.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+        <p class="mra__sinwebgl" hidden>Tu navegador no puede mostrar el render 3D. Estas son las cinco etapas del proceso.</p>
+      </div>
+      <aside class="mra__panel">
+        <div class="casos" role="group" aria-label="Caso clínico">
+          <button class="casos__op" data-caso="cerebro" aria-pressed="true">Cerebro <small>RM</small></button>
+          <button class="casos__op" data-caso="torax" aria-pressed="false">Tórax <small>TAC</small></button>
+        </div>
+        <div aria-live="polite">
+        <p class="ficha__codigo" id="mraCodigo">ETAPA 01 / 05</p>
+        <h2 id="mraTitulo">Adquisición</h2>
+        <p id="mraTexto">Recibimos el TAC o la resonancia del paciente en formato DICOM: una pila de cortes que MRAnalyzer reconstruye en volumen.</p>
+        </div>
+        <div class="mra__mandos">
+          <button class="chip chip--icono" id="mraPlay" aria-pressed="true"><span class="icono-play" aria-hidden="true"></span><span class="mra__playtxt">Pausar</span></button>
+          <button class="chip" id="mraAnterior" aria-label="Etapa anterior">‹</button>
+          <button class="chip" id="mraSiguiente" aria-label="Etapa siguiente">›</button>
+        </div>
+        <ol class="mra__pasos" aria-label="Progreso del pipeline">
+          <li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li>
+        </ol>
+        <p class="mra__nota">Arrastra el render para girarlo. Pulsa una etapa de abajo para ir a ella.</p>
+      </aside>
+    </div>
+
+    <ol class="flujo" id="flujo">
+      <li class="flujo__paso" data-etapa="0">
+        <div class="flujo__foto"><img src="img/tac-renal.jpg" alt="TAC abdominal con un tumor renal señalado" loading="lazy" width="1134" height="1064"></div>
+        <span class="flujo__num">01</span>
+        <h3>Adquisición</h3>
+        <p>Recibimos el TAC o la resonancia del paciente en formato DICOM.</p>
+        <button class="flujo__ver" data-etapa="0"><span class="sr">Ver la etapa 1, Adquisición, en el render</span></button>
+        <span class="flujo__barra" aria-hidden="true"></span>
+      </li>
+      <li class="flujo__paso" data-etapa="1">
+        <div class="flujo__foto"><img src="img/galeria-resonancia.jpg" alt="Resonancia cerebral con la lesión marcada" loading="lazy" width="1080" height="1080"></div>
+        <span class="flujo__num">02</span>
+        <h3>Segmentación</h3>
+        <p>Separamos cada estructura: hueso, tejido blando, vasos y lesión.</p>
+        <button class="flujo__ver" data-etapa="1"><span class="sr">Ver la etapa 2, Segmentación, en el render</span></button>
+        <span class="flujo__barra" aria-hidden="true"></span>
+      </li>
+      <li class="flujo__paso" data-etapa="2">
+        <div class="flujo__foto"><img src="img/muestra-tejido.jpg" alt="Muestra de material que imita el tejido blando" loading="lazy" width="900" height="1600"></div>
+        <span class="flujo__num">03</span>
+        <h3>Materiales</h3>
+        <p>Asignamos a cada tejido el material que reproduce su tacto y su resistencia al corte.</p>
+        <button class="flujo__ver" data-etapa="2"><span class="sr">Ver la etapa 3, Malla y materiales, en el render</span></button>
+        <span class="flujo__barra" aria-hidden="true"></span>
+      </li>
+      <li class="flujo__paso" data-etapa="3">
+        <div class="flujo__foto"><img src="img/craneo-mandibula.jpg" alt="Cráneo y mandíbula impresos en 3D" loading="lazy" width="1200" height="1600"></div>
+        <span class="flujo__num">04</span>
+        <h3>Fabricación</h3>
+        <p>Imprimimos el modelo en varias capas y materiales en nuestro laboratorio.</p>
+        <button class="flujo__ver" data-etapa="3"><span class="sr">Ver la etapa 4, Fabricación, en el render</span></button>
+        <span class="flujo__barra" aria-hidden="true"></span>
+      </li>
+      <li class="flujo__paso" data-etapa="4">
+        <div class="flujo__foto"><img src="img/rostro-rinoplastia.jpg" alt="Simulador facial después de una práctica" loading="lazy" width="1200" height="1600"></div>
+        <span class="flujo__num">05</span>
+        <h3>Ensayo</h3>
+        <p>El equipo quirúrgico practica sobre el modelo tantas veces como haga falta.</p>
+        <button class="flujo__ver" data-etapa="4"><span class="sr">Ver la etapa 5, Ensayo, en el render</span></button>
+        <span class="flujo__barra" aria-hidden="true"></span>
+      </li>
+    </ol>
+
+    <a class="siguiente" href="#laboratorio"><small>Siguiente</small><b>Laboratorio interactivo</b><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · LABORATORIO INTERACTIVO
+     ============================================================ -->
+<div class="pagina" id="laboratorio" hidden data-titulo="Laboratorio interactivo · Additive 3D Engineering"
+     data-descripcion="Explora un cerebro real, una resonancia segmentada, un modelo 3D con corte axial y el pipeline MRAnalyzer en tiempo real.">
+<section class="seccion seccion--pagina laboratorio">
+  <div class="contenedor">
+    <div class="cabeza">
+      <p class="etiqueta">Laboratorio interactivo</p>
+      <h1 tabindex="-1">Mira el cerebro como lo vemos nosotros</h1>
+      <p>Pasa el ratón (o el dedo) por las imágenes para descubrir cada estructura, gira el modelo en 3D
+        o recorre el pipeline de MRAnalyzer de principio a fin.</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab__pestanas" role="tablist" aria-label="Vistas del laboratorio">
+        <button role="tab" class="pestana" aria-selected="true" aria-controls="vistaReal" id="tabReal">
+          <span class="pestana__num">A</span> Cerebro real
+        </button>
+        <button role="tab" class="pestana" aria-selected="false" aria-controls="vistaRM" id="tabRM" tabindex="-1">
+          <span class="pestana__num">B</span> Resonancia
+        </button>
+        <button role="tab" class="pestana" aria-selected="false" aria-controls="vista3D" id="tab3D" tabindex="-1">
+          <span class="pestana__num">C</span> Modelo 3D
+        </button>
+        <button role="tab" class="pestana" aria-selected="false" aria-controls="vistaMRA" id="tabMRA" tabindex="-1">
+          <span class="pestana__num">D</span> Pipeline MRAnalyzer
+        </button>
+      </div>
+
+      <div class="lab__cuerpo">
+        <!-- A. Cerebro real: lóbulos -->
+        <div class="vista" id="vistaReal" role="tabpanel" aria-labelledby="tabReal">
+          <div class="escena hud segmentable" data-grupo="real">
+            <img src="img/portada-modelo.jpg" alt="Cerebro impreso visto desde arriba" width="1100" height="1100" loading="lazy">
+            <svg class="capas" viewBox="0 0 1100 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <clipPath id="contornoCerebro">
+                  <path d="M598 58 C760 62 905 170 945 330 C985 500 975 720 915 870 C850 1010 720 1050 590 1048 C450 1046 320 1000 262 860 C205 720 200 520 240 340 C285 170 440 55 598 58 Z"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#contornoCerebro)">
+                <path class="zona" data-zona="frontal" d="M0 0 H1100 V360 L960 395 C900 420 850 405 800 445 C750 480 700 470 650 505 L605 525 L560 505 C510 470 460 482 410 448 C360 415 310 430 250 400 L0 350 Z"/>
+                <path class="zona" data-zona="parietal" d="M0 350 L250 400 C310 430 360 415 410 448 C460 482 510 470 560 505 L605 525 L650 505 C700 470 750 480 800 445 C850 405 900 420 960 395 L1100 360 V760 L940 790 C880 800 830 830 760 835 C700 840 650 860 588 868 C530 860 480 842 420 838 C350 832 300 805 240 795 L0 770 Z"/>
+                <path class="zona" data-zona="occipital" d="M0 770 L240 795 C300 805 350 832 420 838 C480 842 530 860 588 868 C650 860 700 840 760 835 C830 830 880 800 940 790 L1100 760 V1100 H0 Z"/>
+              </g>
+              <path class="contorno" d="M598 58 C760 62 905 170 945 330 C985 500 975 720 915 870 C850 1010 720 1050 590 1048 C450 1046 320 1000 262 860 C205 720 200 520 240 340 C285 170 440 55 598 58 Z"/>
+              <path class="cisura" data-zona="cisura" d="M632 70 C618 300 600 520 590 700 C582 850 575 960 568 1045"/>
+            </svg>
+            <span class="escaner" aria-hidden="true"></span>
+            <p class="escena__hud" aria-hidden="true">MRAnalyzer · <span data-hud>VISTA SUPERIOR</span></p>
+          </div>
+        </div>
+
+        <!-- B. Resonancia: tumor -->
+        <div class="vista" id="vistaRM" role="tabpanel" aria-labelledby="tabRM" hidden>
+          <div class="escena hud segmentable" data-grupo="rm">
+            <img src="img/resonancia-cerebral.jpg" alt="Resonancia magnética cerebral con un tumor" class="escena__rm" width="1254" height="1254" loading="lazy">
+            <svg class="capas escena__rm" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <ellipse class="zona" data-zona="sano" cx="627" cy="675" rx="372" ry="485"/>
+              <path class="zona" data-zona="edema" d="M760 470 C880 470 975 560 985 680 C995 790 940 880 830 885 C740 890 690 820 680 740 C672 650 660 470 760 470 Z"/>
+              <path class="zona" data-zona="ventriculos" d="M540 455 C575 440 605 455 612 500 L618 610 C620 650 640 690 670 735 L650 750 C615 710 596 680 590 640 C560 690 530 720 500 760 L480 742 C515 700 545 650 560 600 C540 560 520 500 540 455 Z M660 455 C695 440 720 460 712 505 C705 545 680 585 650 610 L640 600 C650 555 640 495 660 455 Z"/>
+              <circle class="zona" data-zona="tumor" cx="786" cy="708" r="80"/>
+            </svg>
+            <span class="escaner" aria-hidden="true"></span>
+            <p class="escena__hud" aria-hidden="true">MRAnalyzer · <span data-hud>RM AXIAL · T2-FLAIR</span></p>
+          </div>
+        </div>
+
+        <!-- C. Modelo 3D -->
+        <div class="vista" id="vista3D" role="tabpanel" aria-labelledby="tab3D" hidden>
+          <div class="escena hud visor" id="visor">
+            <canvas id="lienzo3d" tabindex="0" aria-label="Modelo 3D interactivo de un cerebro real con un tumor. Arrastra o usa las flechas para girarlo."></canvas>
+            <div class="visor__cargando" id="visorCargando">Cargando modelo 3D…</div>
+          </div>
+        </div>
+
+        <!-- D. Pipeline MRAnalyzer (el mismo visor que en Tecnología) -->
+        <div class="vista" id="vistaMRA" role="tabpanel" aria-labelledby="tabMRA" hidden>
+          <div class="escena mra__marco mra__marco--lab" id="mraLab">
+            <img class="mra__poster" src="img/render-mra-2.jpg" alt="" aria-hidden="true" loading="lazy" width="1200" height="900">
+            <p class="mra__sinwebgl" hidden>Tu navegador no puede mostrar el render 3D.</p>
+          </div>
+        </div>
+
+        <!-- Panel de información -->
+        <aside class="ficha" id="ficha" aria-live="polite">
+          <p class="ficha__codigo" id="fichaCodigo">SEG · 00</p>
+          <h2 class="ficha__titulo" id="fichaTitulo">Pasa por encima</h2>
+          <p id="fichaTexto">Cada color es una estructura que separamos en la imagen y a la que luego asignamos un material.</p>
+          <ul class="ficha__lista" id="fichaLista"></ul>
+          <button class="chip ficha__auto" id="btnAuto" hidden>Repetir autosegmentación</button>
+
+          <div class="ficha__controles" id="controles3D" hidden>
+            <div class="casos" role="group" aria-label="Caso clínico">
+              <button class="casos__op" data-caso="cerebro" aria-pressed="true">Cerebro <small>RM</small></button>
+              <button class="casos__op" data-caso="torax" aria-pressed="false">Tórax <small>TAC</small></button>
+            </div>
+            <label class="control">
+              <span>Corte axial <output id="corteValor">sin cortar</output></span>
+              <input type="range" id="corte3d" min="0" max="100" value="100">
+            </label>
+            <div class="interruptores">
+              <button class="chip" id="btnSeg" aria-pressed="false">Segmentación</button>
+              <button class="chip" id="btnRM" aria-pressed="false">Realidad mixta</button>
+              <button class="chip" id="btnGiro" aria-pressed="true">Giro</button>
+            </div>
+          </div>
+
+          <div class="ficha__controles" id="controlesMRA" hidden>
+            <div class="casos" role="group" aria-label="Caso clínico">
+              <button class="casos__op" data-caso="cerebro" aria-pressed="true">Cerebro <small>RM</small></button>
+              <button class="casos__op" data-caso="torax" aria-pressed="false">Tórax <small>TAC</small></button>
+            </div>
+            <label class="control">
+              <span>Línea de tiempo <output id="mraValor">01 · Adquisición</output></span>
+              <input type="range" id="mraTiempo" min="0" max="499" value="0">
+            </label>
+            <div class="interruptores" id="mraChips">
+              <button class="chip" data-etapa="0">DICOM</button>
+              <button class="chip" data-etapa="1">Segmentación</button>
+              <button class="chip" data-etapa="2">Malla</button>
+              <button class="chip" data-etapa="3">Impresión</button>
+              <button class="chip" data-etapa="4">Ensayo</button>
+            </div>
+            <button class="chip chip--icono" id="mraPlayLab" aria-pressed="true"><span class="icono-play" aria-hidden="true"></span><span class="mra__playtxt">Pausar</span></button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <a class="siguiente" href="#soluciones"><small>Siguiente</small><b>Soluciones</b><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · SOLUCIONES (bento)
+     ============================================================ -->
+<div class="pagina" id="soluciones" hidden data-titulo="Soluciones · Simuladores, biomodelos y realidad mixta"
+     data-descripcion="Simulador de rinoplastia, biomodelos con realidad mixta, bioimpresión en hidrogel, modelos de planificación y formación, y el software MRAnalyzer.">
+<section class="seccion seccion--pagina">
+  <div class="rejilla-fondo" aria-hidden="true"></div>
+  <div class="contenedor">
+    <div class="cabeza">
+      <p class="etiqueta">Soluciones</p>
+      <h1 tabindex="-1">Lo que fabricamos</h1>
+      <p>Del simulador listo para usar al modelo único de un paciente concreto, con el software que lo hace posible.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Producto principal -->
+      <article class="caja caja--grande">
+        <img class="caja__fondo" src="img/rostro-silicona.jpg" alt="Simulador de rinoplastia" loading="lazy" width="900" height="1600">
+        <div class="caja__texto">
+          <p class="etiqueta">Producto</p>
+          <h2>Simulador de rinoplastia</h2>
+          <p>Rostro completo construido por capas: piel de silicona, nariz con cartílagos flexibles y cráneo rígido.
+            Se corta, se modela y se sutura como en quirófano.</p>
+          <div class="capas3">
+            <span style="--c:#e7a991">Piel</span><span style="--c:#dfe9f3">Cartílago</span><span style="--c:#e9dfcc">Hueso</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Realidad mixta -->
+      <article class="caja caja--rm">
+        <svg viewBox="0 0 300 300" class="venas" aria-hidden="true">
+          <path d="M40 300 V140 a110 110 0 0 1 220 0 V300 Z" fill="#e7a991" opacity=".9"/>
+          <g fill="none" stroke="#8b6cff" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 8">
+            <path d="M150 300 C152 250 140 210 152 170 C160 140 152 100 162 40"/>
+            <path d="M152 170 C125 155 100 145 55 135"/>
+            <path d="M148 215 C185 205 215 190 255 175"/>
+            <path d="M145 260 C110 255 80 262 45 252"/>
+            <path d="M160 100 C185 92 205 75 230 58"/>
+          </g>
+        </svg>
+        <div class="caja__texto">
+          <p class="etiqueta">Biomodelo + realidad mixta</p>
+          <h2>Tocar el modelo y ver lo invisible</h2>
+          <p>Con gafas de realidad aumentada el cirujano ve sobre el modelo físico las venas y estructuras finas que no se pueden imprimir. Software desarrollado por nosotros.</p>
+        </div>
+      </article>
+
+      <!-- Bioimpresión -->
+      <article class="caja caja--bio">
+        <video src="video/bioimpresion-hidrogel.mp4" data-poster="video/bioimpresion-poster.jpg" muted loop playsinline preload="none"
+               aria-label="Vídeo: impresión 3D de una oreja dentro de un hidrogel" data-auto></video>
+        <button class="caja__pausa chip chip--icono" aria-pressed="false" aria-label="Pausar el vídeo"><span class="icono-play" aria-hidden="true"></span></button>
+        <div class="caja__texto">
+          <p class="etiqueta"><span class="punto"></span>I+D · Bioimpresión</p>
+          <h2>Imprimir dentro de un gel</h2>
+          <p>Nuestra impresora en suspensión de hidrogel crea tejidos blandos con matrices proteicas, sostenidos por el gel mientras se forman.</p>
+        </div>
+      </article>
+
+      <!-- Planificación -->
+      <article class="caja caja--foto">
+        <img class="caja__fondo" src="img/craneo-mandibula.jpg" alt="Cráneo y mandíbula para planificación" loading="lazy" width="1200" height="1600">
+        <div class="caja__texto">
+          <p class="etiqueta">Planificación</p>
+          <h2>Ensayar el caso real</h2>
+          <p>Modelos del paciente para estudiar el abordaje y anticipar decisiones.</p>
+        </div>
+      </article>
+
+      <!-- Formación -->
+      <article class="caja caja--foto">
+        <img class="caja__fondo" src="img/cerebro-muestra.jpg" alt="Cerebro impreso envasado" loading="lazy" width="900" height="1600">
+        <div class="caja__texto">
+          <p class="etiqueta">Formación</p>
+          <h2>Práctica sin límites</h2>
+          <p>El mismo modelo, idéntico cada vez, para residentes y equipos docentes.</p>
+        </div>
+      </article>
+
+      <!-- Software MRAnalyzer: renders del pipeline -->
+      <article class="caja caja--mra">
+        <div class="renders" aria-hidden="true">
+          <img src="img/render-mra-1.jpg" alt="" loading="lazy" width="1200" height="900">
+          <img src="img/render-mra-2.jpg" alt="" loading="lazy" width="1200" height="900">
+          <img src="img/render-mra-3.jpg" alt="" loading="lazy" width="1200" height="900">
+          <img src="img/render-mra-4.jpg" alt="" loading="lazy" width="1200" height="900">
+          <img src="img/render-mra-5.jpg" alt="" loading="lazy" width="1200" height="900">
+        </div>
+        <ol class="renders__etapas" aria-hidden="true"><li>DICOM</li><li>Segmentación</li><li>Malla</li><li>Impresión</li><li>Ensayo</li></ol>
+        <div class="caja__texto">
+          <p class="etiqueta">Software propio · MRAnalyzer</p>
+          <h2>De la imagen médica al archivo de impresión</h2>
+          <p>Lee el DICOM, segmenta cada estructura, genera la malla y prepara la impresión multimaterial. Del cerebro de una resonancia al tórax completo de un TAC.</p>
+          <a class="enlace" href="#tecnologia">Ver el pipeline en marcha</a>
+        </div>
+      </article>
+    </div>
+
+    <a class="siguiente" href="#nosotros"><small>Siguiente</small><b>Nosotros</b><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · NOSOTROS
+     ============================================================ -->
+<div class="pagina" id="nosotros" hidden data-titulo="Nosotros · Ingeniería al servicio del quirófano"
+     data-descripcion="Un equipo que une fabricación aditiva, ciencia de materiales y software para fabricar biomodelos quirúrgicos con laboratorio propio.">
+<section class="seccion seccion--pagina nosotros">
+  <div class="contenedor nosotros__fila">
+    <div class="nosotros__foto hud">
+      <img src="img/laboratorio.jpg" alt="Laboratorio de fabricación aditiva de Additive 3D Engineering" loading="lazy" width="1448" height="1086">
+      <span class="hud__esquina hud__esquina--1"></span><span class="hud__esquina hud__esquina--2"></span>
+      <span class="hud__esquina hud__esquina--3"></span><span class="hud__esquina hud__esquina--4"></span>
+    </div>
+    <div class="nosotros__texto">
+      <p class="etiqueta">Nosotros</p>
+      <h1 tabindex="-1">Ingeniería al servicio del quirófano</h1>
+      <p>Somos un equipo que une fabricación aditiva, ciencia de materiales y desarrollo de software.
+        Trabajamos codo con codo con cirujanos para que cada modelo responda a una necesidad clínica real.</p>
+      <p>Nuestra ventaja no es la impresora: es saber qué material imita cada tejido y validarlo para cada procedimiento.</p>
+      <ul class="sellos">
+        <li><b>Laboratorio propio</b><span>Fabricación multimaterial</span></li>
+        <li><b>I+D en bioimpresión</b><span>Impresora en hidrogel</span></li>
+        <li><b>Software propio</b><span>MRAnalyzer · realidad mixta</span></li>
+        <li><b>Patente</b><span>En trámite</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor">
+    <a class="siguiente" href="#faq"><small>Siguiente</small><b>Preguntas frecuentes</b><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · PREGUNTAS FRECUENTES
+     ============================================================ -->
+<div class="pagina" id="faq" hidden data-titulo="Preguntas frecuentes · Additive 3D Engineering"
+     data-descripcion="Qué estudio enviar, materiales, plazos, privacidad de los datos del paciente, MRAnalyzer y realidad mixta: respuestas a las dudas más habituales.">
+<section class="seccion seccion--pagina">
+  <div class="rejilla-fondo" aria-hidden="true"></div>
+  <div class="contenedor faq">
+    <div class="cabeza">
+      <p class="etiqueta">Preguntas frecuentes</p>
+      <h1 tabindex="-1">Lo que suelen preguntarnos</h1>
+      <p>Si tu duda no está aquí, <a href="#contacto">escríbenos</a> y te respondemos.</p>
+    </div>
+
+    <div class="faq__grupos">
+      <section class="faq__grupo" aria-labelledby="faqProceso">
+        <h2 id="faqProceso">El proceso</h2>
+        <details>
+          <summary>¿Qué necesito enviaros para empezar?</summary>
+          <p>El estudio de imagen del paciente (TAC o resonancia) en formato DICOM y una descripción breve del procedimiento que queréis ensayar. Pedimos que el estudio llegue <strong>anonimizado</strong>: sin nombre, número de historia ni otros datos que identifiquen al paciente.</p>
+        </details>
+        <details>
+          <summary>¿Qué estudio sirve mejor, TAC o resonancia?</summary>
+          <p>Depende de lo que haya que reproducir. El TAC define muy bien el hueso; la resonancia, los tejidos blandos como el cerebro. Cuanto más finos sean los cortes, más fiel será el modelo. Si tenéis dudas, enviadnos lo que haya y os decimos si es suficiente.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto se tarda en tener un biomodelo?</summary>
+          <p>Depende de la complejidad de la anatomía y de cuántos materiales lleve. Al revisar el caso te damos un plazo concreto. Si hay fecha de quirófano, dínosla desde el principio para planificar la fabricación.</p>
+        </details>
+        <details>
+          <summary>¿Qué es MRAnalyzer?</summary>
+          <p>Es nuestro software propio. Lee el estudio DICOM, separa cada estructura (segmentación), genera la malla 3D, asigna a cada tejido su material y prepara el archivo para la impresora. Puedes verlo funcionar en la página de <a href="#tecnologia">Tecnología</a>.</p>
+        </details>
+      </section>
+
+      <section class="faq__grupo" aria-labelledby="faqModelos">
+        <h2 id="faqModelos">Los modelos</h2>
+        <details>
+          <summary>¿Qué materiales usáis?</summary>
+          <p>Combinamos materiales rígidos y flexibles en una misma pieza para reproducir el tacto y la resistencia de cada tejido: hueso, cartílago, piel o tejido blando. La elección depende del procedimiento que se va a ensayar.</p>
+        </details>
+        <details>
+          <summary>¿Se pueden cortar y suturar?</summary>
+          <p>Sí. Los simuladores, como el de rinoplastia, están pensados para cortarse, modelarse y suturarse como en quirófano.</p>
+        </details>
+        <details>
+          <summary>¿Podéis fabricar varias copias del mismo caso?</summary>
+          <p>Sí. El modelo digital se conserva, así que podemos fabricar copias idénticas para repetir el ensayo o para que practique todo el equipo.</p>
+        </details>
+        <details>
+          <summary>¿Para qué sirve la realidad mixta?</summary>
+          <p>Hay estructuras demasiado finas para imprimirse, como algunas venas. Con gafas de realidad aumentada se ven superpuestas al modelo físico, en su posición exacta, mientras se trabaja con las manos sobre él.</p>
+        </details>
+        <details>
+          <summary>¿Los modelos se usan en el paciente?</summary>
+          <p>No. Son modelos para planificar, ensayar y formar fuera del quirófano; no se implantan ni entran en contacto con el paciente.</p>
+        </details>
+      </section>
+
+      <section class="faq__grupo" aria-labelledby="faqDatos">
+        <h2 id="faqDatos">Datos y encargos</h2>
+        <details>
+          <summary>¿Cómo protegéis los datos de los pacientes?</summary>
+          <p>Trabajamos con estudios anonimizados y, cuando un centro nos encarga un caso, firmamos con él un contrato de encargo del tratamiento según el RGPD. El acceso a las imágenes está restringido al equipo que trabaja en el caso. Más detalles en la <a href="#privacidad">política de privacidad</a>.</p>
+        </details>
+        <details>
+          <summary>¿Puedo enviar el estudio por el formulario de contacto?</summary>
+          <p>No. El formulario es solo para el primer contacto: no incluyas imágenes ni datos del paciente. Cuando hablemos del caso te indicaremos un canal seguro para enviar el estudio.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta un biomodelo?</summary>
+          <p>Cada caso es distinto, así que preparamos un presupuesto a medida según la anatomía, los materiales y el número de copias. <a href="#contacto">Cuéntanos tu caso</a> y te lo enviamos.</p>
+        </details>
+      </section>
+    </div>
+
+    <a class="siguiente" href="#contacto"><small>Siguiente</small><b>Contacto</b><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Qué necesito enviaros para empezar?", "acceptedAnswer": { "@type": "Answer", "text": "El estudio de imagen del paciente (TAC o resonancia) en formato DICOM, anonimizado, y una descripción breve del procedimiento que queréis ensayar." } },
+    { "@type": "Question", "name": "¿Qué estudio sirve mejor, TAC o resonancia?", "acceptedAnswer": { "@type": "Answer", "text": "El TAC define muy bien el hueso; la resonancia, los tejidos blandos como el cerebro. Cuanto más finos sean los cortes, más fiel será el modelo." } },
+    { "@type": "Question", "name": "¿Qué es MRAnalyzer?", "acceptedAnswer": { "@type": "Answer", "text": "Nuestro software propio: lee el estudio DICOM, segmenta cada estructura, genera la malla 3D, asigna materiales y prepara el archivo para la impresora." } },
+    { "@type": "Question", "name": "¿Se pueden cortar y suturar los modelos?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los simuladores, como el de rinoplastia, están pensados para cortarse, modelarse y suturarse como en quirófano." } },
+    { "@type": "Question", "name": "¿Cómo protegéis los datos de los pacientes?", "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos con estudios anonimizados y firmamos con cada centro un contrato de encargo del tratamiento según el RGPD." } },
+    { "@type": "Question", "name": "¿Cuánto cuesta un biomodelo?", "acceptedAnswer": { "@type": "Answer", "text": "Preparamos un presupuesto a medida según la anatomía, los materiales y el número de copias." } }
+  ]
+}
+</script>
+</div>
+
+<!-- ============================================================
+     PÁGINA · CONTACTO (formulario → contacto.php → info@3dd.es)
+     ============================================================ -->
+<div class="pagina" id="contacto" hidden data-titulo="Contacto · Additive 3D Engineering"
+     data-descripcion="Escríbenos para ensayar un caso antes de operar. Te explicamos cómo convertir la imagen de tu paciente en un biomodelo.">
+<section class="seccion seccion--pagina">
+  <div class="rejilla-fondo" aria-hidden="true"></div>
+  <div class="contenedor contacto-pagina">
+    <div class="contacto-pagina__intro">
+      <p class="etiqueta">Contacto</p>
+      <h1 tabindex="-1">Cuéntanos tu caso</h1>
+      <p>Escríbenos el procedimiento que quieres ensayar y te explicamos cómo convertir la imagen de tu paciente en un biomodelo.</p>
+
+      <ul class="pistas">
+        <li><b>Qué contarnos</b><span>Procedimiento, tipo de estudio (TAC o RM) y, si la hay, la fecha prevista de la intervención.</span></li>
+        <li class="pistas__aviso"><b>Sin datos del paciente</b><span>No incluyas nombres, imágenes ni datos de salud identificables. Te indicaremos un canal seguro para el estudio.</span></li>
+        <li><b>Correo directo</b><span><a href="mailto:info@3dd.es">info@3dd.es</a></span></li>
+      </ul>
+    </div>
+
+    <div class="formulario">
+      <form id="formContacto" action="contacto.php" method="post" novalidate>
+        <div class="campo">
+          <label for="fNombre">Nombre <small>(opcional)</small></label>
+          <input id="fNombre" name="nombre" type="text" autocomplete="name" maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="fEmail">Tu correo electrónico</label>
+          <input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="190" aria-describedby="eEmail">
+          <p class="campo__error" id="eEmail" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="fAsunto">Asunto</label>
+          <input id="fAsunto" name="asunto" type="text" required maxlength="150" aria-describedby="aAsunto eAsunto">
+          <div class="sugerencias" id="aAsunto" role="group" aria-label="Asuntos frecuentes">
+            <button type="button" class="chip chip--mini">Planificación quirúrgica</button>
+            <button type="button" class="chip chip--mini">Simulador de rinoplastia</button>
+            <button type="button" class="chip chip--mini">Formación</button>
+            <button type="button" class="chip chip--mini">Realidad mixta</button>
+            <button type="button" class="chip chip--mini">Bioimpresión</button>
+          </div>
+          <p class="campo__error" id="eAsunto" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="fMensaje">Mensaje</label>
+          <textarea id="fMensaje" name="mensaje" rows="7" required minlength="10" maxlength="5000" aria-describedby="cMensaje eMensaje"></textarea>
+          <p class="campo__contador" id="cMensaje"><span>0</span> / 5000</p>
+          <p class="campo__error" id="eMensaje" hidden></p>
+        </div>
+
+        <!-- Trampa para robots: las personas no ven este campo -->
+        <div class="trampa" aria-hidden="true">
+          <label for="fWeb">No rellenes este campo</label>
+          <input id="fWeb" name="web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="t" id="fTiempo" value="">
+
+        <div class="campo campo--check">
+          <input id="fAcepto" name="acepto" type="checkbox" value="1" required aria-describedby="eAcepto">
+          <label for="fAcepto">He leído la <a href="#privacidad">política de privacidad</a> y acepto que tratéis mis datos para responder a mi consulta.</label>
+          <p class="campo__error" id="eAcepto" hidden></p>
+        </div>
+
+        <div class="formulario__pie">
+          <button type="submit" class="boton boton--rojo boton--grande" id="fEnviar">Enviar mensaje</button>
+          <p class="formulario__estado" id="fEstado" role="status" aria-live="polite"></p>
+        </div>
+
+        <details class="capa-info">
+          <summary>Información básica sobre protección de datos</summary>
+          <dl>
+            <div><dt>Responsable</dt><dd>Additive 3D Engineering (<a href="#aviso-legal">ver datos completos</a>).</dd></div>
+            <div><dt>Finalidad</dt><dd>Responder a tu consulta y, si lo pides, preparar un presupuesto.</dd></div>
+            <div><dt>Legitimación</dt><dd>Tu consentimiento, al enviar el formulario.</dd></div>
+            <div><dt>Destinatarios</dt><dd>Nadie, salvo obligación legal. El proveedor de alojamiento y correo trata los datos por nuestra cuenta.</dd></div>
+            <div><dt>Derechos</dt><dd>Acceder, rectificar y suprimir tus datos, entre otros, escribiendo a info@3dd.es.</dd></div>
+            <div><dt>Más información</dt><dd><a href="#privacidad">Política de privacidad</a>.</dd></div>
+          </dl>
+        </details>
+      </form>
+
+      <div class="formulario__exito" id="fExito" hidden tabindex="-1">
+        <span class="exito__icono" aria-hidden="true"></span>
+        <h2>Mensaje enviado</h2>
+        <p>Gracias. Lo hemos recibido en info@3dd.es y te responderemos a <b id="fExitoCorreo"></b>.</p>
+        <button type="button" class="boton boton--borde" id="fOtro">Escribir otro mensaje</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · AVISO LEGAL
+     Completa los datos marcados en amarillo (clase "pendiente") antes de publicar.
+     ============================================================ -->
+<div class="pagina" id="aviso-legal" hidden data-titulo="Aviso legal · Additive 3D Engineering" data-descripcion="Aviso legal y condiciones de uso del sitio web de Additive 3D Engineering.">
+<section class="seccion seccion--pagina legal">
+  <div class="contenedor legal__fila">
+    <article class="legal__texto">
+      <p class="etiqueta">Información legal</p>
+      <h1 tabindex="-1">Aviso legal</h1>
+      <p class="legal__fecha">Última actualización: 15 de diciembre de 2026</p>
+
+      <h2>1. Titular del sitio web</h2>
+      <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
+      <ul>
+        <li><b>Titular:</b> <span class="pendiente">[Razón social completa]</span>, que opera con el nombre comercial Additive 3D Engineering.</li>
+        <li><b>NIF:</b> <span class="pendiente">[NIF]</span></li>
+        <li><b>Domicilio:</b> <span class="pendiente">[Calle, número, código postal, ciudad, provincia]</span></li>
+        <li><b>Datos registrales:</b> <span class="pendiente">[Registro Mercantil de …, tomo …, folio …, hoja …]</span></li>
+        <li><b>Correo electrónico:</b> <a href="mailto:info@3dd.es">info@3dd.es</a></li>
+        <li><b>Sitio web:</b> https://3dd.es</li>
+      </ul>
+
+      <h2>2. Objeto</h2>
+      <p>Este sitio web informa sobre los servicios de Additive 3D Engineering: diseño y fabricación de biomodelos quirúrgicos impresos en 3D, simuladores para formación, realidad mixta, software propio e investigación en bioimpresión. El sitio no vende productos ni presta servicios en línea.</p>
+
+      <h2>3. Condiciones de uso</h2>
+      <p>Acceder al sitio web implica aceptar este aviso legal. Quien lo utiliza se compromete a hacerlo de forma lícita y a no dañar, inutilizar o sobrecargar el sitio ni impedir su uso por otras personas.</p>
+
+      <h2>4. Información médica</h2>
+      <p>Los contenidos del sitio son divulgativos y comerciales. No constituyen consejo médico ni sustituyen el criterio de un profesional sanitario. Las imágenes de resonancia y los modelos mostrados son ilustrativos y no corresponden a pacientes identificables.</p>
+
+      <h2>5. Propiedad intelectual e industrial</h2>
+      <p>Los textos, fotografías, vídeos, renders, código, logotipos y el diseño del sitio pertenecen a Additive 3D Engineering o se usan con autorización de sus titulares. No se permite su reproducción, distribución, comunicación pública o transformación sin autorización previa y por escrito, salvo para uso personal y privado.</p>
+      <p>Las fuentes tipográficas (Inter, Space Grotesk y JetBrains Mono) se distribuyen con licencia SIL Open Font License, y la biblioteca Three.js con licencia MIT.</p>
+      <p>Los modelos anatómicos de demostración que se ven en la web no son de pacientes de Additive 3D Engineering. Se han generado con MRAnalyzer a partir de datos públicos:</p>
+      <ul>
+        <li><strong>Cerebro:</strong> plantilla MNI ICBM 152 2009a. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Se usa con permiso de libre uso, copia, modificación y distribución, siempre que se mantenga este aviso de copyright. El tumor es simulado.</li>
+        <li><strong>Tórax:</strong> TAC anonimizado del conjunto de datos TotalSegmentator (Wasserthal J. et al., <em>Radiology: Artificial Intelligence</em>, 2023; doi 10.5281/zenodo.10047263), con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>. Las mallas y los cortes se han modificado (segmentación simplificada, reducción de polígonos) y el nódulo pulmonar es simulado.</li>
+      </ul>
+
+      <h2>6. Responsabilidad</h2>
+      <p>Trabajamos para que la información del sitio sea correcta y esté actualizada, pero no garantizamos la ausencia de errores ni la disponibilidad continua del sitio. No nos hacemos responsables de los daños derivados de un uso indebido del sitio ni del contenido de sitios web de terceros enlazados desde él.</p>
+
+      <h2>7. Legislación aplicable</h2>
+      <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la normativa aplicable; si quien usa el sitio actúa como consumidor, a los de su domicilio.</p>
+    </article>
+    <nav class="legal__nav" aria-label="Documentos legales">
+      <p class="etiqueta">Documentos</p>
+      <a href="#aviso-legal">Aviso legal</a>
+      <a href="#privacidad">Política de privacidad</a>
+      <a href="#cookies">Política de cookies</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </nav>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · POLÍTICA DE PRIVACIDAD
+     ============================================================ -->
+<div class="pagina" id="privacidad" hidden data-titulo="Política de privacidad · Additive 3D Engineering" data-descripcion="Cómo trata Additive 3D Engineering los datos personales, conforme al RGPD y la LOPDGDD.">
+<section class="seccion seccion--pagina legal">
+  <div class="contenedor legal__fila">
+    <article class="legal__texto">
+      <p class="etiqueta">Información legal</p>
+      <h1 tabindex="-1">Política de privacidad</h1>
+      <p class="legal__fecha">Última actualización: 15 de diciembre de 2026</p>
+      <p>Esta política explica cómo tratamos los datos personales que nos facilitas a través de este sitio web o por correo electrónico, de acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+      <h2>1. Responsable del tratamiento</h2>
+      <ul>
+        <li><b>Responsable:</b> <span class="pendiente">[Razón social completa]</span> (Additive 3D Engineering)</li>
+        <li><b>NIF:</b> <span class="pendiente">[NIF]</span></li>
+        <li><b>Domicilio:</b> <span class="pendiente">[Domicilio]</span></li>
+        <li><b>Contacto:</b> <a href="mailto:info@3dd.es">info@3dd.es</a></li>
+      </ul>
+
+      <h2>2. Qué datos tratamos y para qué</h2>
+      <div class="tabla">
+        <table>
+          <thead><tr><th scope="col">Tratamiento</th><th scope="col">Datos</th><th scope="col">Finalidad</th><th scope="col">Base legal</th></tr></thead>
+          <tbody>
+            <tr><td>Formulario de contacto y correo</td><td>Nombre (opcional), correo electrónico, asunto y mensaje</td><td>Responder a tu consulta</td><td>Consentimiento (art. 6.1.a RGPD)</td></tr>
+            <tr><td>Presupuestos y encargos</td><td>Datos de contacto y del centro u organización</td><td>Preparar presupuestos y gestionar la relación comercial</td><td>Medidas precontractuales y contrato (art. 6.1.b RGPD)</td></tr>
+            <tr><td>Seguridad del sitio</td><td>Dirección IP en los registros del servidor</td><td>Proteger el sitio y el formulario frente a abusos</td><td>Interés legítimo (art. 6.1.f RGPD)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos. No te enviaremos comunicaciones comerciales si no nos lo pides expresamente.</p>
+
+      <h2>3. Imágenes médicas de pacientes</h2>
+      <p>Para fabricar un biomodelo, el centro sanitario o el profesional que nos encarga el caso nos facilita estudios de imagen (TAC o resonancia). En ese tratamiento <strong>el centro es el responsable</strong> y Additive 3D Engineering actúa como <strong>encargado del tratamiento</strong> (art. 28 RGPD), con un contrato de encargo firmado antes de recibir ningún estudio.</p>
+      <ul>
+        <li>Pedimos que los estudios lleguen anonimizados o, como mínimo, seudonimizados.</li>
+        <li>Usamos las imágenes solo para fabricar el modelo encargado y las conservamos el tiempo que fije el contrato.</li>
+        <li>El acceso está restringido al equipo que trabaja en el caso y aplicamos medidas de seguridad adecuadas a datos de salud (art. 9 y 32 RGPD).</li>
+        <li>El formulario de contacto <strong>no</strong> es un canal para enviar estudios ni datos de pacientes.</li>
+      </ul>
+
+      <h2>4. Cuánto tiempo guardamos los datos</h2>
+      <p>Los datos de las consultas se conservan mientras sea necesario para atenderlas y, después, durante el plazo en que pudieran derivarse responsabilidades (con carácter general, hasta un año desde la última comunicación si no llega a haber relación comercial). Los datos de clientes se conservan durante la relación y los plazos que exijan las normas fiscales y mercantiles.</p>
+
+      <h2>5. Destinatarios</h2>
+      <p>No cedemos tus datos a terceros salvo obligación legal. Para alojar la web y el correo usamos los servicios de <span class="pendiente">[Hostinger International Ltd.]</span>, que actúa como encargado del tratamiento con las garantías del art. 28 RGPD. <span class="pendiente">[Confirmar en hPanel que los servidores contratados están en la UE; si no lo están, indicar aquí las garantías de la transferencia internacional.]</span></p>
+
+      <h2>6. Tus derechos</h2>
+      <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a <a href="mailto:info@3dd.es">info@3dd.es</a> con el asunto «Protección de datos». Si lo necesitamos para verificar tu identidad, te pediremos información adicional.</p>
+      <p>Si consideras que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+      <h2>7. Seguridad</h2>
+      <p>La web se sirve por conexión cifrada (HTTPS), no utiliza servicios de terceros que reciban tus datos al navegar y el formulario incluye controles contra el envío automatizado. Aplicamos medidas técnicas y organizativas proporcionales al riesgo.</p>
+
+      <h2>8. Menores</h2>
+      <p>Este sitio se dirige a profesionales. No recogemos de forma consciente datos de menores de 14 años.</p>
+
+      <h2>9. Cambios en esta política</h2>
+      <p>Podemos actualizar esta política para adaptarla a cambios legales o del servicio. La fecha de la última actualización figura al principio.</p>
+    </article>
+    <nav class="legal__nav" aria-label="Documentos legales">
+      <p class="etiqueta">Documentos</p>
+      <a href="#aviso-legal">Aviso legal</a>
+      <a href="#privacidad">Política de privacidad</a>
+      <a href="#cookies">Política de cookies</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </nav>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================
+     PÁGINA · POLÍTICA DE COOKIES
+     Si algún día se añade analítica (Google Analytics, píxeles…), habrá que poner un banner de consentimiento.
+     ============================================================ -->
+<div class="pagina" id="cookies" hidden data-titulo="Política de cookies · Additive 3D Engineering" data-descripcion="Este sitio web no utiliza cookies ni tecnologías de seguimiento.">
+<section class="seccion seccion--pagina legal">
+  <div class="contenedor legal__fila">
+    <article class="legal__texto">
+      <p class="etiqueta">Información legal</p>
+      <h1 tabindex="-1">Política de cookies</h1>
+      <p class="legal__fecha">Última actualización: 15 de diciembre de 2026</p>
+
+      <h2>Este sitio no usa cookies</h2>
+      <p>Este sitio web <strong>no instala cookies</strong> ni utiliza tecnologías similares (píxeles, almacenamiento local o huellas digitales) para analizar tu navegación, mostrarte publicidad o crear perfiles. Por eso no te pedimos que aceptes ninguna.</p>
+
+      <h2>Tampoco servicios de terceros</h2>
+      <p>Las fuentes tipográficas, la biblioteca 3D, las imágenes y los vídeos se sirven desde nuestro propio servidor. Al visitar la web no se envían datos a Google, redes sociales ni otros proveedores externos.</p>
+
+      <h2>Qué es una cookie</h2>
+      <p>Una cookie es un pequeño archivo que un sitio web guarda en tu navegador para recordar información sobre tu visita. El artículo 22.2 de la LSSI-CE exige informar de su uso y, salvo las estrictamente necesarias, obtener tu consentimiento.</p>
+
+      <h2>Si esto cambia</h2>
+      <p>Si en el futuro incorporamos cookies que no sean técnicas, actualizaremos esta política y te pediremos el consentimiento antes de instalarlas. Puedes borrar las cookies en cualquier momento desde la configuración de tu navegador.</p>
+    </article>
+    <nav class="legal__nav" aria-label="Documentos legales">
+      <p class="etiqueta">Documentos</p>
+      <a href="#aviso-legal">Aviso legal</a>
+      <a href="#privacidad">Política de privacidad</a>
+      <a href="#cookies">Política de cookies</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </nav>
+  </div>
+</section>
+</div>
+
+</main>
+
+<!-- ============================================================
+     PIE
+     ============================================================ -->
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div class="pie__marca">
+      <a href="#inicio" class="marca">
+        <img src="img/icono-80.png" alt="" width="36" height="36">
+        <span class="marca__texto"><strong>ADDITIVE <em>3D</em></strong><small>ENGINEERING</small></span>
+      </a>
+      <p>Biomodelos quirúrgicos impresos en 3D a partir de la imagen de cada paciente.</p>
+    </div>
+    <nav class="pie__col" aria-label="Secciones">
+      <p class="pie__titulo">Web</p>
+      <a href="#tecnologia">Tecnología</a>
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <nav class="pie__col" aria-label="Ayuda y legal">
+      <p class="pie__titulo">Información</p>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="#aviso-legal">Aviso legal</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#cookies">Cookies</a>
+    </nav>
+    <div class="pie__col">
+      <p class="pie__titulo">Contacto</p>
+      <a href="mailto:info@3dd.es" class="pie__correo">info@3dd.es</a>
+      <a href="#contacto">Formulario de contacto</a>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">
+    <p>© 2026 Additive 3D Engineering</p>
+    <p>Sin cookies · Sin rastreadores</p>
+  </div>
+</footer>
+
+<script type="importmap">
+  { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/"
+  } }
+</script>
+<script src="js/web.js?v=14"></script>
+</body>
+</html>

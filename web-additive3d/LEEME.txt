@@ -1,0 +1,32 @@
+WEB DE ADDITIVE 3D ENGINEERING
+==============================
+
+CÓMO EDITARLA CON CLAUDE
+1. Descomprime este ZIP en una carpeta (por ejemplo, en el Escritorio).
+2. Abre la app de Claude, pestaña "Code", y elige esa carpeta como proyecto.
+3. Pídele lo que quieras en tu idioma, por ejemplo:
+   - "Abre la web en vista previa"
+   - "Cambia el texto de la sección Nosotros por..."
+   - "Añade una pregunta frecuente sobre..."
+   - "Cambia el color cian por verde"
+   Claude leerá el archivo CLAUDE.md, que le explica cómo está hecha la web.
+
+QUÉ HAY DENTRO
+- index.html ........ los textos y la estructura de todas las páginas
+- css/estilos.css ... colores, letras y diseño
+- js/ ............... partes interactivas (páginas, laboratorio, render de MRAnalyzer, 3D)
+- modelos/ .......... cerebro y tórax reales para los visores 3D
+- img/ y video/ ..... fotos, renders y vídeo
+- fonts/ ............ tipografías (la web no usa servicios externos ni cookies)
+- contacto.php ...... envía el formulario de contacto a info@3dd.es
+- herramientas/ ..... cómo se generaron los modelos y sus créditos (no hace falta subirla)
+
+ANTES DE PUBLICAR
+- Rellena los datos marcados en amarillo [entre corchetes] en Aviso legal y Privacidad
+  (razón social, NIF, domicilio, registro mercantil).
+- Crea en hPanel > Correos el buzón web@3dd.es (desde él se envían los mensajes del formulario).
+
+OJO
+- Si abres index.html con doble clic, la web se ve, pero el 3D y el formulario no funcionan.
+  Para verla entera, pídele a Claude "abre la web en vista previa".
+- El deslizador de la portada (resonancia / biomodelo) está como queremos: no lo cambies.
