@@ -3,7 +3,7 @@
 // (web.js lanza el evento 'lab:3d') y cambia de caso con 'lab:caso' {id}.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { cargarCaso, montarCaso } from './anatomia.js?v=14';
+import { cargarCaso, montarCaso } from './anatomia.js?v=15';
 
 let iniciado = false;
 

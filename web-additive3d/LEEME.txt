@@ -17,7 +17,7 @@ QUÉ HAY DENTRO
 - js/ ............... partes interactivas (páginas, laboratorio, render de MRAnalyzer, 3D)
 - modelos/ .......... cerebro y tórax reales para los visores 3D
 - img/ y video/ ..... fotos, renders y vídeo
-- fonts/ ............ tipografías (la web no usa servicios externos ni cookies)
+- fonts/ ............ tipografías (la web no usa servicios externos)
 - contacto.php ...... envía el formulario de contacto a info@3dd.es
 - herramientas/ ..... cómo se generaron los modelos y sus créditos (no hace falta subirla)
 
@@ -29,4 +29,7 @@ ANTES DE PUBLICAR
 OJO
 - Si abres index.html con doble clic, la web se ve, pero el 3D y el formulario no funcionan.
   Para verla entera, pídele a Claude "abre la web en vista previa".
+- La web pide permiso para las cookies de analítica, pero todavía no tiene ninguna
+  herramienta de analítica instalada. Si añadís una, pedídselo a Claude: debe cargarse
+  solo con consentimiento y aparecer en la Política de cookies.
 - El deslizador de la portada (resonancia / biomodelo) está como queremos: no lo cambies.

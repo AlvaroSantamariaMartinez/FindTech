@@ -292,7 +292,7 @@ let mraEtapa = 0, mraT = 0;
 // Three.js y los visores (unos 200 KB comprimidos) solo se descargan cuando hacen falta
 let carga3D = null;
 function cargar3D() {
-  return carga3D ??= Promise.all(['js/mranalyzer.js?v=14', 'js/modelo3d.js?v=14']
+  return carga3D ??= Promise.all(['js/mranalyzer.js?v=15', 'js/modelo3d.js?v=15']
     .map(f => import(new URL(f, document.baseURI).href)))
     .catch(() => document.querySelectorAll('.mra__sinwebgl').forEach(el => { el.hidden = false; }));
 }
@@ -397,6 +397,9 @@ if (paginaActual) dispatchEvent(new CustomEvent('pagina', { detail: { id: pagina
 // =========================================================
 // 7. VÍDEO DE BIOIMPRESIÓN: solo se reproduce cuando se ve, y se puede pausar
 // =========================================================
+// Animación de realidad mixta (Soluciones): solo corre mientras se ve
+document.querySelectorAll('.xr').forEach(xr => new IntersectionObserver(([e]) => xr.classList.toggle('xr--activa', e.isIntersecting)).observe(xr));
+
 document.querySelectorAll('video[data-auto]').forEach(video => {
   const boton = video.parentElement.querySelector('.caja__pausa');
   let pausadoPorUsuario = sinMovimiento;
@@ -499,3 +502,67 @@ $('fOtro').addEventListener('click', () => {
   $('fExito').hidden = true; form.hidden = false;
   campos.email.el.focus();
 });
+
+// =========================================================
+// COOKIES: aviso, preferencias y consentimiento
+// La elección se guarda 12 meses en la cookie técnica a3d_cookies ("analitica=1" o "analitica=0").
+// Para añadir una herramienta de analítica, cárgala SOLO dentro de activarAnalitica():
+// así nunca se ejecuta sin consentimiento y se puede retirar desde "Configurar cookies".
+// =========================================================
+(function () {
+  const COOKIE = 'a3d_cookies', DURACION = 365 * 24 * 3600;
+  const aviso = $('avisoCookies'), ajustes = $('cookiesAjustes'), casilla = $('cookiesAnalitica');
+  const boton = accion => aviso.querySelector(`[data-cookies="${accion}"]`);
+
+  function leer() {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE + '=([^;]*)'));
+    return m ? { analitica: decodeURIComponent(m[1]).includes('analitica=1') } : null;
+  }
+  function guardar(prefs) {
+    const seguro = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${COOKIE}=${encodeURIComponent('v1|analitica=' + (prefs.analitica ? 1 : 0))}; Max-Age=${DURACION}; Path=/; SameSite=Lax${seguro}`;
+    aplicar(prefs);
+    cerrar();
+  }
+  function activarAnalitica() {
+    // Aquí iría la carga de la herramienta de analítica (de momento no hay ninguna instalada).
+  }
+  function aplicar(prefs) {
+    window.a3dCookies.consentimiento = prefs;
+    if (prefs.analitica) activarAnalitica();
+    dispatchEvent(new CustomEvent('cookies:consentimiento', { detail: prefs }));
+  }
+  function verAjustes(si) {
+    ajustes.hidden = !si;
+    boton('configurar').setAttribute('aria-expanded', si);
+    boton('configurar').hidden = si;
+    boton('guardar').hidden = !si;
+    aviso.classList.toggle('cookies--ajustes', si);
+  }
+  function abrir(conAjustes) {
+    const prefs = leer();
+    casilla.checked = !!(prefs && prefs.analitica);
+    aviso.hidden = false;
+    requestAnimationFrame(() => aviso.classList.add('cookies--visible'));
+    verAjustes(!!conAjustes);
+    if (conAjustes) casilla.focus();
+  }
+  function cerrar() {
+    aviso.classList.remove('cookies--visible');
+    setTimeout(() => { if (!aviso.classList.contains('cookies--visible')) aviso.hidden = true; }, sinMovimiento ? 0 : 260);
+  }
+
+  aviso.addEventListener('click', e => {
+    const accion = e.target.closest('[data-cookies]')?.dataset.cookies;
+    if (accion === 'aceptar') guardar({ analitica: true });
+    if (accion === 'rechazar') guardar({ analitica: false });
+    if (accion === 'configurar') { verAjustes(true); casilla.focus(); }
+    if (accion === 'guardar') guardar({ analitica: casilla.checked });
+  });
+  ajustes.addEventListener('submit', e => { e.preventDefault(); guardar({ analitica: casilla.checked }); });
+  document.querySelectorAll('[data-cookies-abrir]').forEach(b => b.addEventListener('click', () => abrir(true)));
+
+  window.a3dCookies = { consentimiento: null, abrir };
+  const previas = leer();
+  if (previas) aplicar(previas); else abrir(false);
+})();

@@ -5,7 +5,7 @@
 // Él responde con 'mra:etapa' {etapa, t, reproduciendo, caso}.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { cargarCaso, cargarCortes, montarCaso } from './anatomia.js?v=14';
+import { cargarCaso, cargarCortes, montarCaso } from './anatomia.js?v=15';
 
 const CAPAS = 280;            // capas de impresión que se muestran en el contador
 const DURACION = 6.5;         // segundos por etapa en reproducción automática

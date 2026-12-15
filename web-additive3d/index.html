@@ -21,7 +21,7 @@
   <!-- Fuentes alojadas en la propia web (no se envía la IP del visitante a terceros) -->
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=14">
+  <link rel="stylesheet" href="css/estilos.css?v=15">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -398,16 +398,56 @@
 
       <!-- Realidad mixta -->
       <article class="caja caja--rm">
-        <svg viewBox="0 0 300 300" class="venas" aria-hidden="true">
-          <path d="M40 300 V140 a110 110 0 0 1 220 0 V300 Z" fill="#e7a991" opacity=".9"/>
-          <g fill="none" stroke="#8b6cff" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 8">
-            <path d="M150 300 C152 250 140 210 152 170 C160 140 152 100 162 40"/>
-            <path d="M152 170 C125 155 100 145 55 135"/>
-            <path d="M148 215 C185 205 215 190 255 175"/>
-            <path d="M145 260 C110 255 80 262 45 252"/>
-            <path d="M160 100 C185 92 205 75 230 58"/>
-          </g>
-        </svg>
+        <!-- Animación de realidad mixta: foto real del biomodelo + capa holográfica anclada encima -->
+        <div class="xr" aria-hidden="true">
+          <span class="xr__esquina xr__esquina--a"></span><span class="xr__esquina xr__esquina--b"></span>
+          <span class="xr__esquina xr__esquina--c"></span><span class="xr__esquina xr__esquina--d"></span>
+          <p class="xr__hud"><i></i>MRAnalyzer XR · <span class="xr__estado"><span class="xr__busca">buscando anclaje…</span><span class="xr__ok">anclado 6DoF</span></span></p>
+          <div class="xr__escena">
+            <div class="xr__plano">
+              <span class="xr__sombra"></span>
+              <img class="xr__modelo" src="img/biomodelo-recorte.webp" alt="" width="760" height="760" loading="lazy">
+              <svg class="xr__capa" viewBox="0 0 1100 1100">
+                <defs>
+<!-- venas:inicio (generado con herramientas/generar_venas.py) -->
+<g id="xrVenas"><path d="M628 78 556 1039 580 1041 635 78Z"/><path d="M589 156 586 148 585 136 578 126 564 114 543 105 542 106 563 117 577 131 580 139 577 156Z"/><path d="M560 157 562 166 556 183 551 192 539 200 540 201 552 193 557 188 566 170 571 157Z"/><path d="M534 163 527 151 511 134 510 135 525 155 526 159 525 165Z"/><path d="M480 172 468 151 461 141 460 142 471 163 473 175Z"/><path d="M621 154 613 151 607 150 589 150 570 151 537 159 510 162 462 175 450 180 435 182 428 182 424 178 422 173 421 165 420 165 420 173 423 179 428 184 435 185 448 183 463 178 511 168 538 167 558 162 571 161 606 163 615 167Z"/><path d="M714 186 721 205 726 211 730 214 747 220 799 242 803 243 811 242 811 241 804 241 799 241 749 216 732 210 727 204 725 199 725 193 726 185Z"/><path d="M775 191 783 186 788 181 792 175 796 164 797 155 792 142 792 134 790 134 790 142 794 155 793 163 788 173 783 179 780 181 773 182Z"/><path d="M677 193 684 190 692 188 721 191 746 190 762 191 772 191 777 202 780 205 823 222 858 240 869 247 870 246 859 239 824 219 783 202 780 197 778 189 774 184 731 182 697 177 674 176Z"/><path d="M633 202 662 197 675 192 679 189 681 185 681 165 678 132 678 125 671 124 672 131 674 131 678 125 670 123 669 129 669 163 669 181 669 179 654 184 631 185Z"/><path d="M556 265 546 247 531 235 524 234 513 236 478 232 460 233 427 223 427 224 460 235 477 235 513 241 522 240 528 240 532 242 542 252 544 260 544 268Z"/><path d="M611 250 581 254 558 258 537 265 482 274 446 273 431 277 406 279 382 284 355 282 353 285 350 300 343 316 344 316 352 301 355 286 356 284 380 287 407 283 431 282 446 279 473 281 482 281 550 272 585 265 613 263Z"/><path d="M625 288 678 293 703 301 710 302 718 301 733 296 743 296 784 305 808 313 837 315 859 314 863 315 868 319 880 333 884 334 889 334 889 333 884 333 881 331 870 317 864 313 860 311 837 311 809 308 786 300 741 288 732 289 716 293 709 293 680 283 627 276Z"/><path d="M498 352 492 334 487 327 483 325 468 326 468 327 482 328 487 330 489 336 490 342 488 352Z"/><path d="M605 324 581 332 564 337 542 340 516 346 475 350 458 355 437 362 431 362 409 357 382 358 360 356 337 358 333 360 328 366 329 367 334 362 338 360 362 358 382 361 409 361 430 367 438 367 457 361 477 357 517 354 544 350 566 348 584 343 609 335Z"/><path d="M750 387 750 380 752 378 766 368 777 365 794 365 809 371 823 373 884 372 884 370 823 369 810 367 793 360 774 359 765 361 751 369 745 374 738 384Z"/><path d="M800 423 805 415 812 412 827 411 852 410 864 413 885 428 886 427 866 411 852 407 827 406 811 407 802 410 793 417Z"/><path d="M619 379 657 381 697 379 716 384 733 387 751 393 765 401 801 427 815 441 823 446 851 455 886 470 893 471 908 469 907 468 893 469 887 468 863 456 823 441 797 417 776 400 761 389 738 378 729 375 718 374 698 368 657 368 621 364Z"/><path d="M564 436 535 413 534 414 553 431 554 435 554 441Z"/><path d="M599 416 563 432 544 437 532 438 492 436 465 432 447 430 440 431 422 435 416 435 401 432 372 419 364 417 323 412 313 414 313 415 323 414 363 419 400 435 416 440 423 440 447 436 466 438 493 444 531 447 543 447 564 443 577 438 603 427Z"/><path d="M702 499 703 491 705 487 714 478 720 468 726 464 732 463 742 467 773 472 782 473 786 471 790 468 796 457 795 457 789 467 785 469 782 470 773 470 743 463 732 459 725 459 718 463 710 474 690 492Z"/><path d="M689 494 691 503 692 517 695 524 701 527 727 539 727 538 703 525 697 520 695 512 696 506 703 497Z"/><path d="M787 523 790 515 803 509 818 506 836 505 845 503 847 499 846 491 845 492 846 499 842 502 836 503 816 503 802 504 786 511 778 518Z"/><path d="M612 473 630 475 641 479 670 495 691 504 717 510 744 518 783 528 791 531 807 540 832 544 883 562 905 566 917 565 931 574 932 573 919 562 906 562 884 557 858 545 834 536 810 531 783 515 748 505 723 495 708 491 680 476 651 457 637 451 617 447Z"/><path d="M596 500 572 495 548 489 535 484 527 482 512 487 496 490 469 501 448 508 433 511 420 512 392 508 349 494 337 493 328 496 308 510 296 514 282 522 282 523 297 515 307 513 328 499 338 496 346 497 391 512 420 518 431 518 447 515 469 508 499 498 516 495 528 492 549 500 594 512Z"/><path d="M691 603 693 595 696 592 701 589 717 583 748 576 768 578 777 573 776 572 767 576 748 574 718 578 696 585 681 595Z"/><path d="M830 631 831 619 834 613 837 609 841 608 859 606 872 601 872 600 858 604 840 605 836 606 829 613 821 629Z"/><path d="M604 561 628 577 651 586 683 604 698 609 712 612 763 619 793 629 840 634 860 637 868 639 882 647 901 653 913 658 916 663 917 672 919 679 920 679 918 671 918 662 914 657 902 650 885 644 870 635 858 632 794 622 765 611 714 603 701 600 684 591 657 575 634 566 613 549Z"/><path d="M571 594 559 571 555 567 546 564 528 563 513 557 512 558 528 566 545 567 553 570 557 577 559 585 558 589 554 594Z"/><path d="M544 592 536 582 529 577 517 574 499 571 487 571 452 578 439 576 423 569 416 568 373 574 351 573 343 571 337 568 332 557 325 552 324 553 330 558 333 565 336 569 342 573 351 576 373 577 415 573 421 574 438 582 452 584 459 584 488 579 498 579 517 583 526 587 529 590 529 597Z"/><path d="M513 602 520 607 522 615 522 624 516 631 517 632 523 627 525 622 525 597Z"/><path d="M589 585 566 586 546 585 538 586 518 594 502 603 468 615 436 630 419 635 404 638 384 640 367 640 332 627 320 625 279 626 246 631 243 634 244 641 245 641 244 636 246 633 277 629 322 629 330 631 366 646 385 647 403 645 421 642 439 637 470 624 504 613 528 602 546 600 566 602 591 601Z"/><path d="M675 666 674 658 676 655 687 648 696 645 696 644 688 645 684 647 672 654 663 662Z"/><path d="M868 718 863 682 861 682 863 708 862 718Z"/><path d="M599 644 635 663 651 667 671 670 683 674 728 699 741 705 781 711 810 718 848 720 877 719 890 720 899 722 905 725 907 728 907 735 908 735 909 729 907 725 902 721 893 718 880 716 848 716 810 713 782 705 743 698 732 692 687 665 674 660 654 656 639 652 606 633Z"/><path d="M523 709 504 686 495 681 485 680 447 685 441 686 429 692 425 690 423 685 422 686 425 693 429 694 448 687 486 685 494 686 500 690 509 702 510 706 510 714Z"/><path d="M354 732 345 722 336 717 296 715 259 709 259 710 295 719 335 722 340 725 343 727 346 736Z"/><path d="M581 678 557 687 493 716 457 727 443 727 413 726 391 727 366 727 359 727 352 730 341 737 312 750 299 760 282 770 276 770 272 769 270 767 269 761 268 761 269 767 271 771 276 772 283 771 301 762 315 752 356 734 362 733 386 734 413 733 442 736 459 735 497 725 537 710 562 700 586 692Z"/><path d="M646 759 646 751 656 744 675 740 694 739 727 744 740 747 745 750 763 764 768 766 790 769 817 769 844 774 859 776 890 776 890 775 859 774 844 772 818 765 791 764 769 761 764 758 748 745 740 741 726 737 693 731 669 732 653 735 640 743 636 747 631 755Z"/><path d="M723 798 723 789 725 782 727 781 734 782 742 781 742 780 734 780 725 779 723 780 719 788 714 794Z"/><path d="M593 750 629 762 647 765 655 767 666 773 686 787 705 796 721 800 750 803 776 810 808 815 826 815 851 813 863 807 899 785 898 784 860 806 850 810 826 812 808 811 775 804 751 797 722 793 706 788 693 781 673 766 661 759 599 735Z"/><path d="M527 791 515 775 509 771 498 767 472 762 472 763 497 770 508 776 512 778 515 783 517 796Z"/><path d="M576 759 553 771 529 785 509 793 479 809 450 827 444 829 439 830 414 830 394 828 379 824 358 817 350 811 337 798 334 790 334 781 333 780 332 791 336 799 351 816 359 821 380 829 394 832 414 835 439 836 451 833 482 815 512 801 534 794 558 781 581 770Z"/><path d="M667 872 667 861 669 854 681 850 693 851 705 839 704 838 692 849 680 847 669 850 665 853 660 861 655 868Z"/><path d="M738 907 740 898 745 892 765 882 777 879 783 874 782 873 777 878 764 879 745 887 737 893 728 904Z"/><path d="M586 840 614 860 625 866 643 872 669 877 685 885 706 898 729 908 755 916 775 920 780 920 789 916 799 910 808 902 826 899 836 895 843 889 853 871 856 869 864 867 864 866 856 867 852 870 841 887 837 891 825 896 807 898 787 912 779 915 774 915 752 909 726 898 706 888 689 877 670 867 646 860 630 855 620 848 594 828Z"/><path d="M552 865 546 863 541 859 528 839 527 839 541 865 543 873Z"/><path d="M506 893 500 887 496 878 492 875 485 874 471 874 467 873 453 865 453 866 467 875 471 877 485 877 492 880 495 887 495 897Z"/><path d="M570 852 548 862 525 877 508 887 490 894 480 896 464 894 442 896 426 895 418 894 397 887 379 885 363 882 341 882 327 881 324 880 319 876 308 862 301 855 300 855 307 863 316 876 321 881 325 883 336 885 363 886 378 890 395 892 419 900 437 902 464 901 482 903 501 900 524 890 555 872 574 864Z"/><path d="M584 898 594 904 619 927 636 939 662 952 697 968 714 974 724 976 724 975 714 973 696 965 654 943 638 934 623 922 599 898 588 891Z"/><path d="M565 940 510 964 506 968 498 980 493 983 487 984 470 982 447 974 425 970 420 966 412 953 406 948 405 949 411 954 418 967 424 972 446 977 469 986 487 989 494 988 501 984 511 972 513 970 569 948Z"/><path d="M577 998 621 1020 632 1023 644 1025 653 1024 664 1022 677 1022 689 1019 701 1014 713 1005 712 1004 700 1013 688 1017 677 1019 664 1019 653 1021 644 1021 633 1019 623 1015 581 992Z"/></g>
+<g id="xrCentros"><path d="M631 78 630 94 629 111 628 127 627 143 626 160 625 176 624 192 623 208 622 225 621 241 620 257 619 274 618 290 617 306 615 323 614 339 613 355 612 371 611 388 610 404 609 420 608 437 607 453 606 469 605 486 604 502 603 518 602 535 600 551 599 567 598 583 597 600 596 616 595 632 594 649 593 665 592 681 591 698 590 714 589 730 588 747 587 763 585 779 584 795 583 812 582 828 581 844 580 861 579 877 578 893 577 910 576 926 575 942 574 958 573 975 572 991 571 1007 569 1024 568 1040" stroke-width="6"/><path d="M583 156 583 139 578 129 564 115 543 105" stroke-width="4.0"/><path d="M618 161 607 157 571 156 538 163 511 165 463 176 450 181 435 184 428 183 423 179 421 173 420 165" stroke-width="4.3"/><path d="M720 185 723 202 726 208 731 212 799 241 811 241" stroke-width="3.8"/><path d="M774 187 781 184 785 181 790 174 794 163 795 155 791 142 791 134" stroke-width="2.8"/><path d="M676 184 692 183 728 186 773 187 775 190 779 200 782 203 823 220 869 246" stroke-width="5.4"/><path d="M632 194 658 191 674 184 675 181 675 163 673 132 674 124 673 131" stroke-width="5.4"/><path d="M550 267 545 251 530 238 524 237 513 239 478 233 460 234 427 223" stroke-width="3.9"/><path d="M612 256 582 260 535 269 482 278 446 276 431 280 406 281 382 285 356 283 354 285 351 301 344 316" stroke-width="4.2"/><path d="M626 282 679 288 711 298 717 297 732 293 743 292 785 303 808 311 837 313 860 313 864 314 869 318 880 332 884 333 889 333" stroke-width="4.0"/><path d="M607 329 565 342 543 345 516 350 476 354 459 358 437 365 431 365 409 359 382 359 360 357 337 359 334 361 328 367" stroke-width="3.9"/><path d="M744 386 746 378 751 373 764 365 775 362 793 362 809 369 823 371 884 371" stroke-width="4.0"/><path d="M796 420 803 413 812 410 827 408 852 409 865 412 885 428" stroke-width="3.0"/><path d="M620 371 657 375 698 373 717 379 728 380 737 382 755 391 772 401 797 421 822 443 862 458 886 469 893 470 907 469" stroke-width="4.7"/><path d="M601 422 565 437 545 442 532 443 491 440 467 435 447 433 416 438 401 433 363 418 323 413 313 415" stroke-width="3.8"/><path d="M696 496 701 487 712 476 718 467 725 462 732 461 742 465 773 471 782 472 789 467 796 457" stroke-width="4.5"/><path d="M696 496 693 512 694 519 696 522 727 538" stroke-width="4.5"/><path d="M782 521 788 513 802 507 836 504 844 502 847 499 845 492" stroke-width="3.3"/><path d="M614 460 631 463 646 468 677 486 701 498 721 503 746 511 781 521 793 526 809 535 833 540 883 559 905 564 918 563 931 573" stroke-width="8.4"/><path d="M595 506 570 500 528 487 515 491 497 494 470 504 449 511 433 514 420 515 391 510 346 495 337 494 327 498 307 512 296 514 282 523" stroke-width="3.8"/><path d="M686 599 691 593 696 589 719 580 748 575 768 577 776 573" stroke-width="4.2"/><path d="M826 630 830 616 837 607 840 606 858 605 872 601" stroke-width="2.9"/><path d="M608 555 631 572 654 581 683 598 700 604 713 607 764 615 793 625 858 634 869 637 884 646 901 651 913 658 917 663 919 679" stroke-width="4.6"/><path d="M563 594 562 582 557 572 554 569 546 566 528 565 512 558" stroke-width="5.3"/><path d="M536 594 534 587 527 582 498 575 487 575 452 581 438 579 422 572 416 571 373 575 351 575 342 572 337 568 331 557 325 553" stroke-width="5.0"/><path d="M590 593 566 594 546 592 531 595 520 599 502 608 470 619 437 634 420 639 402 642 384 643 366 643 331 629 320 627 279 628 246 632 244 634 244 641" stroke-width="5.4"/><path d="M603 639 637 657 652 662 672 665 685 670 730 696 742 701 782 708 810 715 850 718 879 717 893 719 901 722 907 726 908 729 907 735" stroke-width="4.3"/><path d="M517 711 512 702 505 691 500 686 494 683 486 682 448 686 429 693 426 692 423 685" stroke-width="4.4"/><path d="M350 734 343 724 336 720 295 717 259 709" stroke-width="2.8"/><path d="M584 685 559 693 495 720 458 731 443 732 413 729 389 731 362 730 355 731 313 752 300 761 282 770 276 771 272 770 270 767 268 761" stroke-width="4.7"/><path d="M638 757 642 748 655 739 672 736 692 735 726 740 741 745 747 748 764 762 768 763 791 766 818 767 859 775 890 775" stroke-width="4.8"/><path d="M596 743 622 752 657 762 669 769 688 784 705 792 720 796 751 800 777 807 808 813 826 814 850 812 862 806 898 785" stroke-width="5.0"/><path d="M522 793 514 778 508 773 497 768 472 763" stroke-width="3.5"/><path d="M578 765 555 776 532 789 511 797 480 812 451 829 439 833 412 832 392 829 379 826 357 819 349 812 336 799 333 790 333 780" stroke-width="3.9"/><path d="M661 870 665 856 668 853 680 849 693 850 704 838" stroke-width="4.2"/><path d="M733 905 737 896 746 889 764 881 777 879 783 873" stroke-width="3.5"/><path d="M590 834 628 860 645 866 671 873 687 881 704 892 724 902 753 913 773 917 780 917 788 914 808 900 825 898 836 894 842 888 853 871 856 868 864 867" stroke-width="4.5"/><path d="M500 895 495 881 491 877 485 875 467 874 453 865" stroke-width="3.6"/><path d="M572 858 553 867 522 885 497 896 482 900 464 897 437 899 419 897 396 890 378 888 363 884 338 884 325 882 316 875 308 862 301 855" stroke-width="4.0"/><path d="M586 894 596 901 621 924 637 937 697 967 714 973 724 976" stroke-width="2.9"/><path d="M567 944 512 967 508 970 499 982 493 985 487 986 469 984 446 975 424 971 419 967 411 953 405 948" stroke-width="2.9"/><path d="M579 995 622 1017 633 1021 644 1023 688 1018 701 1013 713 1005" stroke-width="2.4"/></g>
+<!-- venas:fin -->
+                  <linearGradient id="xrHaz" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#8b6cff" stop-opacity="0"/>
+                    <stop offset=".85" stop-color="#8b6cff" stop-opacity=".35"/>
+                    <stop offset="1" stop-color="#d9ceff" stop-opacity=".9"/>
+                  </linearGradient>
+                  <radialGradient id="xrTumor">
+                    <stop offset="0" stop-color="#ffb25e"/>
+                    <stop offset=".55" stop-color="#ff3b4e"/>
+                    <stop offset="1" stop-color="#ff3b4e" stop-opacity="0"/>
+                  </radialGradient>
+                  <mask id="xrRevela" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1100">
+                    <rect class="xr__revela" x="0" y="0" width="1100" height="1100" fill="#fff"/>
+                  </mask>
+                </defs>
+                <g class="xr__holo" mask="url(#xrRevela)">
+                  <g class="xr__tumor">
+                    <circle class="xr__margen" cx="735" cy="560" r="128"/>
+                    <circle class="xr__onda" cx="735" cy="560" r="80"/>
+                    <circle class="xr__onda xr__onda--2" cx="735" cy="560" r="80"/>
+                    <circle cx="735" cy="560" r="98" fill="url(#xrTumor)"/>
+                    <circle cx="735" cy="560" r="34" fill="#ffd9ae" opacity=".7"/>
+                  </g>
+                  <g class="xr__venas xr__venas--halo"><use href="#xrVenas"/></g>
+                  <g class="xr__venas xr__venas--nucleo"><use href="#xrVenas"/></g>
+                  <g class="xr__venas xr__venas--brillo"><use href="#xrCentros"/></g>
+                  <g class="xr__venas xr__venas--flujo"><use href="#xrCentros"/></g>
+                </g>
+                <g class="xr__barrido"><rect x="160" y="-160" width="840" height="160" fill="url(#xrHaz)"/><rect x="160" y="-3" width="840" height="3" fill="#efeaff"/></g>
+              </svg>
+              <span class="xr__etiqueta xr__etiqueta--1 abajo izq" style="--x:66.8%;--y:50.9%"><b>Tumor · 22 mm<small>a 18 mm de la superficie</small></b></span>
+              <span class="xr__etiqueta xr__etiqueta--2 izq" style="--x:56.4%;--y:22.7%"><b>Seno sagital superior</b></span>
+              <span class="xr__etiqueta xr__etiqueta--3 izq" style="--x:77.2%;--y:49.6%"><b>V. de Trolard</b></span>
+            </div>
+          </div>
+        </div>
         <div class="caja__texto">
           <p class="etiqueta">Biomodelo + realidad mixta</p>
           <h2>Tocar el modelo y ver lo invisible</h2>
@@ -824,7 +864,7 @@
      PÁGINA · POLÍTICA DE COOKIES
      Si algún día se añade analítica (Google Analytics, píxeles…), habrá que poner un banner de consentimiento.
      ============================================================ -->
-<div class="pagina" id="cookies" hidden data-titulo="Política de cookies · Additive 3D Engineering" data-descripcion="Este sitio web no utiliza cookies ni tecnologías de seguimiento.">
+<div class="pagina" id="cookies" hidden data-titulo="Política de cookies · Additive 3D Engineering" data-descripcion="Qué cookies usa la web de Additive 3D Engineering, para qué sirven y cómo cambiar tu elección.">
 <section class="seccion seccion--pagina legal">
   <div class="contenedor legal__fila">
     <article class="legal__texto">
@@ -832,17 +872,25 @@
       <h1 tabindex="-1">Política de cookies</h1>
       <p class="legal__fecha">Última actualización: 15 de diciembre de 2026</p>
 
-      <h2>Este sitio no usa cookies</h2>
-      <p>Este sitio web <strong>no instala cookies</strong> ni utiliza tecnologías similares (píxeles, almacenamiento local o huellas digitales) para analizar tu navegación, mostrarte publicidad o crear perfiles. Por eso no te pedimos que aceptes ninguna.</p>
-
-      <h2>Tampoco servicios de terceros</h2>
-      <p>Las fuentes tipográficas, la biblioteca 3D, las imágenes y los vídeos se sirven desde nuestro propio servidor. Al visitar la web no se envían datos a Google, redes sociales ni otros proveedores externos.</p>
-
       <h2>Qué es una cookie</h2>
-      <p>Una cookie es un pequeño archivo que un sitio web guarda en tu navegador para recordar información sobre tu visita. El artículo 22.2 de la LSSI-CE exige informar de su uso y, salvo las estrictamente necesarias, obtener tu consentimiento.</p>
+      <p>Una cookie es un pequeño archivo que un sitio web guarda en tu navegador para recordar información sobre tu visita. El artículo 22.2 de la LSSI-CE obliga a informar de su uso y, salvo las estrictamente necesarias, a pedir tu consentimiento antes de instalarlas.</p>
 
-      <h2>Si esto cambia</h2>
-      <p>Si en el futuro incorporamos cookies que no sean técnicas, actualizaremos esta política y te pediremos el consentimiento antes de instalarlas. Puedes borrar las cookies en cualquier momento desde la configuración de tu navegador.</p>
+      <h2>Cookies que usa esta web</h2>
+      <div class="tabla">
+      <table>
+        <thead><tr><th scope="col">Cookie</th><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr><td><code>a3d_cookies</code></td><td>Propia · técnica</td><td>Recordar si aceptaste o rechazaste las cookies opcionales, para no volver a preguntarte en cada visita.</td><td>12 meses</td></tr>
+          <tr><td>Analítica</td><td>Opcional</td><td>Medir de forma anónima qué páginas se visitan. <strong>Solo se activa si la aceptas</strong> y, mientras no la aceptes, no se instala ninguna. Si incorporamos una herramienta concreta, la indicaremos aquí con su proveedor y duración.</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>La cookie técnica está exenta de consentimiento porque es necesaria para respetar tu elección. Las fuentes tipográficas, la biblioteca 3D, las imágenes y los vídeos se sirven desde nuestro propio servidor: visitar la web no envía datos a Google, redes sociales ni otros proveedores.</p>
+
+      <h2>Cómo cambiar tu elección</h2>
+      <p>Puedes aceptar, rechazar o retirar tu consentimiento cuando quieras, con la misma facilidad con la que lo diste:</p>
+      <p><button type="button" class="boton boton--borde boton--peq" data-cookies-abrir>Configurar cookies</button></p>
+      <p>También puedes borrar las cookies desde la configuración de tu navegador. Si lo haces, volveremos a preguntarte en tu próxima visita.</p>
     </article>
     <nav class="legal__nav" aria-label="Documentos legales">
       <p class="etiqueta">Documentos</p>
@@ -891,9 +939,33 @@
   </div>
   <div class="contenedor pie__legal">
     <p>© 2026 Additive 3D Engineering</p>
-    <p>Sin cookies · Sin rastreadores</p>
+    <p><button type="button" class="pie__cookies" data-cookies-abrir>Configurar cookies</button></p>
   </div>
 </footer>
+
+<!-- Aviso de cookies (js/web.js, apartado COOKIES). Aceptar y rechazar tienen el mismo peso, como pide la AEPD. -->
+<section class="cookies" id="avisoCookies" aria-labelledby="cookiesTitulo" hidden>
+  <div class="cookies__cuerpo">
+    <p class="cookies__titulo" id="cookiesTitulo">Cookies</p>
+    <p class="cookies__texto">Usamos una cookie técnica para recordar tu elección y, solo si lo aceptas, cookies de analítica para saber de forma anónima qué páginas se visitan. <a href="#cookies">Política de cookies</a></p>
+    <form class="cookies__ajustes" id="cookiesAjustes" hidden>
+      <label class="cookies__opcion">
+        <input type="checkbox" checked disabled>
+        <span><b>Técnicas</b> Siempre activas. Guardan tu elección sobre las cookies.</span>
+      </label>
+      <label class="cookies__opcion">
+        <input type="checkbox" name="analitica" id="cookiesAnalitica">
+        <span><b>Analítica</b> Medición anónima de visitas para mejorar la web.</span>
+      </label>
+    </form>
+    <div class="cookies__botones">
+      <button type="button" class="boton boton--borde boton--peq" data-cookies="rechazar">Rechazar</button>
+      <button type="button" class="boton boton--claro boton--peq" data-cookies="aceptar">Aceptar</button>
+      <button type="button" class="cookies__configurar" data-cookies="configurar" aria-expanded="false" aria-controls="cookiesAjustes">Configurar</button>
+      <button type="button" class="boton boton--claro boton--peq" data-cookies="guardar" hidden>Guardar selección</button>
+    </div>
+  </div>
+</section>
 
 <script type="importmap">
   { "imports": {
@@ -901,6 +973,6 @@
       "three/addons/": "./js/vendor/addons/"
   } }
 </script>
-<script src="js/web.js?v=14"></script>
+<script src="js/web.js?v=15"></script>
 </body>
 </html>

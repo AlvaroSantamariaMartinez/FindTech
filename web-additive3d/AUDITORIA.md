@@ -9,7 +9,7 @@ Fecha: 15/12/2026 · Versión revisada: `?v=14` · Entorno de prueba: Chromium (
 | Accesibilidad (WCAG 2.1 AA) | 9,0 | 0 incumplimientos de axe-core en las 10 páginas; teclado, foco y movimiento reducido correctos |
 | Rendimiento | 8,5 | Portada ≈ 0,5 MB y 14 peticiones; el 3D se descarga solo al abrir Tecnología o el Laboratorio |
 | SEO técnico | 7,5 | Títulos, descripciones, datos estructurados y sitemap; las rutas con `#` limitan la indexación por página |
-| Seguridad y privacidad | 9,0 | Sin terceros ni cookies; CSP estricta; formulario con protecciones antispam y de inyección |
+| Seguridad y privacidad | 9,0 | Sin terceros; aviso de cookies con consentimiento previo; CSP estricta; formulario con protecciones antispam y de inyección |
 | Diseño, UI y movimiento | 9,0 | Estética original intacta; tokens de movimiento únicos; render real de MRAnalyzer con cerebro y tórax |
 | Legal (RGPD/LSSI) | 7,5 | Aviso legal, privacidad, cookies y capa informativa del formulario completos, **pendientes de datos de la empresa** |
 
@@ -49,7 +49,8 @@ Medido con axe-core 4 (reglas wcag2a, wcag2aa, wcag21a, wcag21aa y best-practice
 **Limitación a conocer:** al ser una sola página con rutas `#`, Google indexa una URL (la portada). El contenido de las otras páginas está en el HTML y se rastrea, pero no posiciona como páginas separadas. Si el SEO por sección llega a ser prioritario, el paso siguiente sería generar un HTML por página (`/tecnologia/`, `/faq/`…) con el mismo diseño.
 
 ## 4. Seguridad y privacidad
-- **Cero peticiones a terceros** (comprobado en las 10 páginas): sin Google Fonts, CDN, analítica ni cookies. Por eso no hace falta banner de cookies.
+- **Cero peticiones a terceros** (comprobado en las 10 páginas): sin Google Fonts, CDN ni analítica.
+- **Cookies:** aviso en la primera visita con Aceptar y Rechazar al mismo nivel y panel Configurar por categorías (técnicas siempre activas, analítica opcional y desactivada por defecto). La elección se guarda 12 meses en una cookie técnica propia (`a3d_cookies`, `SameSite=Lax`, `Secure` en HTTPS) y se puede cambiar desde el pie y desde la Política de cookies. Probado: rechazar, recargar sin aviso, reabrir y aceptar. Ahora mismo no hay herramienta de analítica: la categoría está preparada para cuando se instale.
 - `.htaccess`: HTTPS obligatorio, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y **CSP** sin `unsafe-inline` en scripts (el `importmap` va autorizado por hash). Bloquea `CLAUDE.md`, `LEEME.txt`, `AUDITORIA.md` y `herramientas/`.
 - `contacto.php` probado: solo POST (405), comprobación de origen (403 a otros dominios; corregido un fallo que bloqueaba envíos legítimos con puerto o `www.`), validación (422), campo trampa y tiempo mínimo (los robots reciben "ok" sin envío), límite de 5 envíos por hora y IP (429, guardando solo un hash), saltos de línea eliminados en cabeceras (inyección `Bcc:` neutralizada). El correo llega con `Reply-To` del usuario.
 - Si el servidor falla, el formulario ofrece abrir el correo del usuario con el texto ya escrito.
@@ -64,7 +65,7 @@ Medido con axe-core 4 (reglas wcag2a, wcag2aa, wcag21a, wcag21aa y best-practice
 **Mejoras pendientes:** en móvil las pestañas del laboratorio se desplazan en horizontal (la cuarta queda cortada a la vista hasta deslizar); un degradado en el borde indicaría que hay más.
 
 ## 6. Legal (RGPD / LSSI-CE)
-- Aviso legal (art. 10 LSSI), política de privacidad con tabla de tratamientos, base jurídica, plazos, derechos, encargado de tratamiento (hosting) y apartado específico para estudios de pacientes (la empresa como encargada, art. 28 RGPD); política de cookies (no se usan); primera capa informativa y casilla de consentimiento en el formulario; aviso para no enviar datos de pacientes por el formulario.
+- Aviso legal (art. 10 LSSI), política de privacidad con tabla de tratamientos, base jurídica, plazos, derechos, encargado de tratamiento (hosting) y apartado específico para estudios de pacientes (la empresa como encargada, art. 28 RGPD); política de cookies con tabla de cookies y aviso de consentimiento; primera capa informativa y casilla de consentimiento en el formulario; aviso para no enviar datos de pacientes por el formulario.
 - Créditos de los datos anatómicos (MNI y TotalSegmentator, CC BY 4.0) en el Aviso legal y en `herramientas/CREDITOS.txt`.
 
 **Pendiente antes de publicar (bloqueante):** completar los campos marcados en amarillo (razón social, NIF, domicilio, datos registrales, confirmación de la ubicación de los servidores del hosting) y crear el buzón `web@3dd.es`. Conviene que un asesor revise los textos, sobre todo el tratamiento de datos de salud.
@@ -72,3 +73,8 @@ Medido con axe-core 4 (reglas wcag2a, wcag2aa, wcag21a, wcag21aa y best-practice
 ## 7. Supuestos sobre el contenido
 - Las etapas y capacidades de MRAnalyzer se han descrito a partir de la web original; conviene que el equipo confirme que reflejan el software real.
 - Los modelos de la web son de demostración (plantilla y TAC públicos con lesiones simuladas) y así se indica en el Aviso legal.
+
+## 8. Cambios posteriores (v15)
+- **Soluciones · Biomodelo + realidad mixta:** nueva animación con la foto real del biomodelo y una capa XR anclada que se balancea con el "movimiento de cabeza": anclaje del visor, barrido, venas corticales, tumor con margen de seguridad y etiquetas. Las venas se generan por crecimiento vascular sobre los surcos reales de la foto, con grosor jerárquico, entrada oblicua en el seno sagital superior y vena de Trolard de mayor calibre. La animación es solo CSS/SVG, sin WebGL; se pausa fuera de pantalla y queda estática con movimiento reducido.
+- **Cookies:** aviso de consentimiento y política reescrita (apartado 4).
+- axe-core: 0 incumplimientos en las 10 páginas y en el aviso de cookies.

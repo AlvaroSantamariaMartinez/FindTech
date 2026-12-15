@@ -23,6 +23,8 @@ Páginas: `#inicio` (portada, cifras, idea "Ningún cirujano…" y bloque de con
 - `modelos/cerebro/`, `modelos/torax/`: mallas (`.bin`) y cortes (`cortes-img.jpg`, `cortes-seg.png`) generados con `herramientas/generar_anatomia.py`. Créditos y licencias en `herramientas/CREDITOS.txt` (y en el Aviso legal, que debe mantenerlos).
 - `fonts/`: tipografías servidas desde la propia web (sin Google Fonts).
 - `contacto.php`: envía el formulario a info@3dd.es.
+- Aviso de cookies: HTML `#avisoCookies` al final de `index.html`, lógica en el apartado COOKIES de `js/web.js`. La elección se guarda 12 meses en la cookie técnica `a3d_cookies`. No hay ninguna herramienta de analítica instalada: si se añade, se carga **solo** dentro de `activarAnalitica()` y hay que añadirla a la tabla de `#cookies`.
+- Animación de realidad mixta (Soluciones, `.xr`): foto recortada `img/biomodelo-recorte.webp` + capa SVG. Las venas se generan con `herramientas/generar_venas.py` (crecimiento vascular sobre los surcos reales de la foto) y se escriben entre `<!-- venas:inicio -->` y `<!-- venas:fin -->`; no se editan a mano.
 - `.htaccess`: HTTPS, cabeceras de seguridad (CSP), caché y compresión.
 - `img/render-mra-*.jpg` y `img/compartir.jpg`: capturas del render (Soluciones, pósters y vista previa al compartir).
 
@@ -30,7 +32,7 @@ Páginas: `#inicio` (portada, cifras, idea "Ningún cirujano…" y bloque de con
 - **No cambiar el deslizador de la portada** (`<figure class="corte" id="corte">` y las reglas `.corte*` del CSS). Al dueño le gusta tal cual.
 - Las zonas interactivas del laboratorio son trazados SVG dibujados encima de las fotos `portada-modelo.jpg` (viewBox 1100) y `resonancia-cerebral.jpg` (viewBox 1254). Si se cambia una de esas fotos, hay que volver a dibujar sus zonas.
 - El control del corte 3D es `#corte3d` (no `#corte`, que es el de la portada).
-- Los enlaces a CSS y JS llevan `?v=14` para evitar la caché del navegador (también dentro de `web.js` y en los `import` de `anatomia.js`). Súbelo en todos a la vez (`?v=15`…) cuando cambies esos archivos.
+- Los enlaces a CSS y JS llevan `?v=15` para evitar la caché del navegador (también dentro de `web.js` y en los `import` de `anatomia.js`). Súbelo en todos a la vez (`?v=16`…) cuando cambies esos archivos.
 - Si cambias el texto del `<script type="importmap">`, recalcula su hash sha256 y cámbialo en la CSP de `.htaccess`, o el 3D dejará de funcionar en el servidor.
 - El contacto es `info@3dd.es`. `contacto.php` envía desde `web@3dd.es`: ese buzón debe existir en hPanel → Correos.
 - Los datos legales pendientes están marcados con `<span class="pendiente">[…]</span>` en Aviso legal y Privacidad (razón social, NIF, domicilio, registro). Hay que rellenarlos antes de publicar.

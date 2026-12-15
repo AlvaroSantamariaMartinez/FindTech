@@ -240,8 +240,6 @@ strong { color: #fff; font-weight: 600; }
 .capas3 span { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--borde); }
 .capas3 span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
 .caja--rm { grid-row: span 2; background: radial-gradient(circle at 50% 30%, rgba(139,108,255,.25), transparent 65%), var(--panel); justify-content: space-between; }
-.venas { width: 70%; margin: 36px auto 0; }
-.venas g { animation: fluye 3s linear infinite; filter: drop-shadow(0 0 6px rgba(139,108,255,.9)); }
 @keyframes fluye { to { stroke-dashoffset: -34; } }
 .caja--bio { grid-column: span 1; grid-row: span 2; }
 .caja--bio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; object-position: 50% 30%; }
@@ -533,7 +531,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .aparece { transform: none; transition: opacity .4s ease; }
   .pagina--entra, .mra__texto-entra, .faq details[open] p, .formulario__exito:not([hidden]) { animation-name: fundido; }
-  .escaner, .punto, .venas g, .cabecera__progreso.activo { animation: none !important; }
+  .escaner, .punto, .cabecera__progreso.activo { animation: none !important; }
   *, *::before, *::after { transition-property: opacity, color, background-color, border-color, box-shadow !important; }
 }
 @keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
@@ -590,3 +588,126 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .mra__datos { font-size: .66rem; padding: 8px 10px; }
   .mra__datos dd { min-width: 0; }
 }
+
+/* =========================================================
+   SOLUCIONES · Biomodelo + realidad mixta (animación XR)
+   Foto real del biomodelo y, anclada encima, la capa que ve el cirujano con las gafas.
+   Un ciclo de --xr-ciclo: anclaje → barrido → venas y tumor → etiquetas → se apaga.
+   ========================================================= */
+.xr { --xr-ciclo: 12s; position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.xr__escena { width: min(84%, 380px); aspect-ratio: 1; perspective: 900px; margin-top: 18px; }
+.xr__plano { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(22deg); animation: xr-mira 16s var(--ease-in-out) infinite alternate; }
+.xr__modelo { position: absolute; inset: 0; width: 100%; height: 100%; outline: 0 !important; animation: xr-atenua var(--xr-ciclo) infinite; }
+.xr__sombra { position: absolute; left: 14%; right: 14%; bottom: -4%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent); transform: translateZ(-40px); }
+.xr__capa { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.xr__venas--halo { fill: rgba(139,108,255,.28); stroke: rgba(139,108,255,.22); stroke-width: 12; stroke-linejoin: round; }
+.xr__venas--nucleo { fill: #7c68ff; stroke: #2a1d7a; stroke-width: .8; }
+.xr__venas--brillo { fill: none; stroke: #e4dcff; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.xr__venas--flujo { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 5 38; opacity: .95; animation: xr-flujo 1.6s linear infinite; }
+
+.xr__holo { animation: xr-holo var(--xr-ciclo) infinite; }
+.xr__revela { transform-box: fill-box; transform-origin: 50% 0; animation: xr-revela var(--xr-ciclo) infinite; }
+.xr__barrido { animation: xr-barrido var(--xr-ciclo) infinite; }
+.xr__tumor { transform-box: fill-box; transform-origin: 50% 50%; animation: xr-tumor var(--xr-ciclo) infinite; }
+.xr__onda { fill: none; stroke: #ff6a5a; stroke-width: 3; transform-box: fill-box; transform-origin: 50% 50%; animation: xr-onda 2.4s var(--ease-out) infinite; }
+.xr__onda--2 { animation-delay: 1.2s; }
+.xr__margen { fill: none; stroke: #ffb25e; stroke-width: 3; stroke-dasharray: 10 12; opacity: .8; transform-box: fill-box; transform-origin: 50% 50%; animation: xr-giro 14s linear infinite; }
+@keyframes xr-giro { to { transform: rotate(360deg); } }
+
+/* Etiquetas ancladas a un punto del modelo (--x, --y) con su línea guía */
+.xr__etiqueta { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; opacity: 0; animation: xr-etiqueta var(--xr-ciclo) infinite; }
+.xr__etiqueta::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(139,108,255,.45), 0 0 12px #8b6cff; }
+.xr__etiqueta::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: 26px; background: linear-gradient(#d9ceff, rgba(217,206,255,.2)); }
+.xr__etiqueta b { position: absolute; bottom: 26px; left: 0; white-space: nowrap; font: 500 .66rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 6px 9px; border-radius: 8px; background: rgba(13,10,34,.78); border: 1px solid rgba(139,108,255,.6); box-shadow: 0 0 18px rgba(139,108,255,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.xr__etiqueta small { display: block; color: #c9bcff; font-size: .9em; text-transform: none; letter-spacing: .02em; }
+.xr__etiqueta.izq b { left: auto; right: 0; }
+.xr__etiqueta.abajo::after { bottom: auto; top: 0; background: linear-gradient(rgba(217,206,255,.2), #d9ceff); }
+.xr__etiqueta.abajo b { bottom: auto; top: 26px; }
+.xr__etiqueta--1 { --entra: 44%; }
+.xr__etiqueta--2 { animation-name: xr-etiqueta-2; }
+.xr__etiqueta--3 { animation-name: xr-etiqueta-3; }
+
+/* Visor de las gafas: esquinas y estado */
+.xr__esquina { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(201,188,255,.85); animation: xr-esquina var(--xr-ciclo) infinite; }
+.xr__esquina--a { top: 16px; left: 16px; border-right: 0; border-bottom: 0; --sx: -14px; --sy: -14px; }
+.xr__esquina--b { top: 16px; right: 16px; border-left: 0; border-bottom: 0; --sx: 14px; --sy: -14px; }
+.xr__esquina--c { bottom: 6px; left: 16px; border-right: 0; border-top: 0; --sx: -14px; --sy: 14px; }
+.xr__esquina--d { bottom: 6px; right: 16px; border-left: 0; border-top: 0; --sx: 14px; --sy: 14px; }
+.xr__hud { white-space: nowrap; position: absolute; top: 24px; left: 48px; right: 48px; margin: 0; font: 500 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 8px; z-index: 1; }
+.xr__hud i { width: 7px; height: 7px; border-radius: 50%; background: var(--rojo-vivo); box-shadow: 0 0 8px var(--rojo-vivo); animation: xr-parpadeo 1.6s steps(2, jump-none) infinite; }
+.xr__busca, .xr__ok { color: #c9bcff; }
+.xr__busca { animation: xr-busca var(--xr-ciclo) infinite; }
+.xr__ok { opacity: 0; animation: xr-ok var(--xr-ciclo) infinite; }
+.xr__estado { display: inline-grid; }
+.xr__estado > span { grid-area: 1 / 1; }
+
+/* Pausa cuando la tarjeta no está en pantalla (web.js añade .xr--activa) */
+.xr:not(.xr--activa), .xr:not(.xr--activa) * { animation-play-state: paused !important; }
+
+@keyframes xr-mira {
+  from { transform: rotateX(26deg) rotateY(-6deg) rotateZ(-4deg) translateY(4px); }
+  to   { transform: rotateX(17deg) rotateY(5deg) rotateZ(3deg) translateY(-6px); }
+}
+@keyframes xr-atenua { 0%, 12% { filter: brightness(1) saturate(1); } 30%, 86% { filter: brightness(.72) saturate(.85); } 98%, 100% { filter: brightness(1) saturate(1); } }
+@keyframes xr-esquina {
+  0% { opacity: 0; transform: translate(var(--sx), var(--sy)); }
+  8%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes xr-busca { 0%, 11% { opacity: 1; } 13%, 100% { opacity: 0; } }
+@keyframes xr-ok { 0%, 11% { opacity: 0; } 13%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes xr-parpadeo { 50% { opacity: .25; } }
+@keyframes xr-revela { 0%, 13% { transform: scaleY(0); } 38%, 100% { transform: scaleY(1); } }
+@keyframes xr-barrido {
+  0%, 12% { transform: translateY(60px); opacity: 0; }
+  14% { opacity: 1; }
+  36% { transform: translateY(1060px); opacity: 1; }
+  40%, 100% { transform: translateY(1060px); opacity: 0; }
+}
+@keyframes xr-holo { 0%, 86% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes xr-flujo { to { stroke-dashoffset: -43; } }
+@keyframes xr-tumor { 0%, 30% { opacity: 0; transform: scale(.5); } 38% { opacity: 1; transform: scale(1.08); } 42%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes xr-onda { from { transform: scale(1); opacity: .9; } to { transform: scale(2.3); opacity: 0; } }
+@keyframes xr-etiqueta   { 0%, 42% { opacity: 0; transform: translateY(6px); } 47%, 86% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: none; } }
+@keyframes xr-etiqueta-2 { 0%, 48% { opacity: 0; transform: translateY(6px); } 53%, 86% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: none; } }
+@keyframes xr-etiqueta-3 { 0%, 54% { opacity: 0; transform: translateY(6px); } 59%, 86% { opacity: 1; transform: none; } 93%, 100% { opacity: 0; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xr *, .xr__plano { animation: none !important; }
+  .xr__barrido, .xr__busca, .xr__onda { display: none; }
+  .xr__etiqueta, .xr__ok, .xr__esquina { opacity: 1; }
+  .xr__modelo { filter: brightness(.75); }
+}
+@media (max-width: 720px) {
+  .xr { min-height: 380px; }
+  .xr__escena { width: min(78%, 320px); }
+}
+
+/* =========================================================
+   AVISO DE COOKIES
+   ========================================================= */
+.cookies { position: fixed; z-index: 60; left: 24px; bottom: 24px; width: min(440px, calc(100vw - 32px)); border-radius: 22px; border: 1px solid var(--borde); background: rgba(10, 18, 34, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(0,0,0,.55); opacity: 0; transform: translateY(16px); transition: opacity var(--dur-media) var(--ease-out), transform var(--dur-media) var(--ease-out); }
+.cookies--visible { opacity: 1; transform: none; }
+.cookies__cuerpo { padding: 22px 24px; }
+.cookies__titulo { margin: 0 0 6px; font: 600 1.05rem var(--fuente-titulos); color: #fff; }
+.cookies__texto { margin: 0 0 16px; font-size: .9rem; color: #aeb9ca; line-height: 1.55; }
+.cookies__texto a { color: var(--cian); }
+.cookies__ajustes { display: grid; gap: 10px; margin: 0 0 16px; }
+.cookies__opcion { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 14px; font-size: .86rem; color: #aeb9ca; cursor: pointer; }
+.cookies__opcion b { display: block; color: #fff; font-weight: 600; }
+.cookies__opcion input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cian); flex: none; }
+.cookies__opcion:has(input:disabled) { cursor: default; opacity: .8; }
+.cookies__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cookies__botones .boton { flex: 1 1 0; }
+.cookies__configurar, .pie__cookies { font: inherit; background: none; border: 0; padding: 4px 2px; color: #c3ccda; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cookies__configurar { flex-basis: 100%; text-align: center; font-size: .88rem; }
+.pie__cookies { font-family: var(--mono); font-size: inherit; letter-spacing: inherit; color: inherit; }
+@media (hover: hover) { .cookies__configurar:hover, .pie__cookies:hover { color: #fff; } }
+@media (max-width: 720px) {
+  .cookies { left: 16px; bottom: 16px; }
+  .cookies__cuerpo { padding: 18px; }
+}
+.cookies [hidden] { display: none !important; }
+.cookies--ajustes [data-cookies="guardar"] { flex-basis: 100%; }
+.cookies .boton { font-family: var(--fuente); font-size: .92rem; cursor: pointer; }
