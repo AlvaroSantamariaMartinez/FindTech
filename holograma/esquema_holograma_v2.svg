@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <marker id="flc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff8787" stop-opacity=".95"/><stop offset=".6" stop-color="#ff6b6b" stop-opacity=".8"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cuerpo" x1="0" x2="1"><stop offset="0" stop-color="#2d2d2d"/><stop offset="1" stop-color="#474747"/></linearGradient>
+  </defs>
+  <rect width="1400" height="1010" fill="#fafaf7"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#222">Caja «espacial» para MRAnalyzer · esquema v2 (estilo Sony ELF-MN1)</text>
+  <text x="40" y="66" fill="#666">Pantalla de 7" en vertical inclinada 45° · cámara que sigue tus ojos · la perspectiva se recalcula según donde estés · sin gafas · medidas provisionales en mm</text>
+
+  <!-- ============ PANEL 1: CORTE LATERAL ============ -->
+  <text x="40" y="104" font-size="16" font-weight="700" fill="#222">① Corte lateral (cuña)</text>
+  
+  
+  <!-- cuerpo cuña -->
+  <polygon points="100,500 400,500 400,458 372,458 139,225 100,225" fill="url(#cuerpo)" stroke="#111" stroke-width="2"/>
+  <!-- pantalla -->
+  <line x1="372" y1="452" x2="139" y2="219" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+  <line x1="366" y1="446" x2="146" y2="226" stroke="#6cf" stroke-width="3" transform="translate(-4,4)"/>
+  <!-- camara -->
+  <rect x="118" y="200" width="22" height="16" rx="3" fill="#222" stroke="#000" transform="rotate(-45 129 208)"/>
+  <circle cx="133" cy="204" r="4" fill="#4cc9f0"/>
+  <!-- placa -->
+  <rect x="150" y="330" width="90" height="22" fill="#2f6f3e" stroke="#163" transform="rotate(45 195 341)"/>
+  <!-- caja virtual -->
+  <polygon points="200,300 300,400 300,250 200,150" fill="none" stroke="#bbb" stroke-dasharray="5 4" opacity="0"/>
+  <path d="M190,290 L290,390 L340,340 L240,240 Z" fill="#9fe3ff" opacity=".08" stroke="#4cc9f0" stroke-dasharray="5 4"/>
+  <ellipse cx="262" cy="318" rx="30" ry="40" fill="url(#glow)" transform="rotate(-45 262 318)"/>
+  <text x="300" y="270" fill="#1d7fa6" font-size="11">el órgano parece</text>
+  <text x="300" y="284" fill="#1d7fa6" font-size="11">estar delante y</text>
+  <text x="300" y="298" fill="#1d7fa6" font-size="11">detrás del cristal</text>
+  <!-- ojo y visión -->
+  <g transform="translate(640,250)"><path d="M-14,0 Q0,-11 14,0 Q0,11 -14,0z" fill="#fff" stroke="#333"/><circle r="4" fill="#333"/></g>
+  <line x1="624" y1="252" x2="160" y2="235" stroke="#e8590c" stroke-dasharray="5 4"/>
+  <line x1="624" y1="254" x2="365" y2="445" stroke="#e8590c" stroke-dasharray="5 4"/>
+  <path d="M140,198 Q380,120 618,238" fill="none" stroke="#4cc9f0" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#fl)"/>
+  <text x="380" y="140" fill="#1d7fa6" font-size="11" text-anchor="middle">la cámara mide dónde están tus ojos</text>
+  <text x="560" y="300" fill="#e8590c" font-size="11" text-anchor="middle">a 40–70 cm</text>
+  <!-- base acrilico -->
+  <rect x="90" y="500" width="320" height="10" fill="#cdeefb" stroke="#7fb8cf"/>
+  <!-- cotas -->
+  <line x1="78" y1="198" x2="78" y2="510" stroke="#444" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="70" y="360" fill="#222" font-weight="700" text-anchor="end">150</text>
+  <line x1="100" y1="530" x2="400" y2="530" stroke="#444" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text x="250" y="548" text-anchor="middle" fill="#222" font-weight="700">≈ 150 de fondo · ≈ 105 de ancho</text>
+  <text x="335" y="395" fill="#9fe3ff" font-size="12" transform="rotate(45 335 395)">45°</text>
+  <g font-size="12" font-weight="700" fill="#fff">
+    <circle cx="160" cy="475" r="11" fill="#e8590c"/><text x="160" y="479" text-anchor="middle">1</text>
+    <circle cx="395" cy="420" r="11" fill="#e8590c"/><text x="395" y="424" text-anchor="middle">2</text>
+    <circle cx="112" cy="180" r="11" fill="#e8590c"/><text x="112" y="184" text-anchor="middle">3</text>
+    <circle cx="225" cy="395" r="11" fill="#e8590c"/><text x="225" y="399" text-anchor="middle">4</text>
+    <circle cx="420" cy="505" r="11" fill="#e8590c"/><text x="420" y="509" text-anchor="middle">5</text>
+  </g>
+
+  <!-- ============ PANEL 2: LO QUE VES ============ -->
+  <text x="700" y="104" font-size="16" font-weight="700" fill="#222">② Lo que ves al moverte</text>
+  <!-- vista izquierda -->
+  <g transform="translate(700,125)">
+    <rect x="0" y="0" width="140" height="240" rx="10" fill="#222"/>
+    <rect x="10" y="12" width="120" height="216" fill="#05070a"/>
+    <rect x="42" y="56" width="70" height="130" fill="none" stroke="#2b5c75"/>
+    <g stroke="#2b5c75"><line x1="10" y1="12" x2="42" y2="56"/><line x1="130" y1="12" x2="112" y2="56"/><line x1="10" y1="228" x2="42" y2="186"/><line x1="130" y1="228" x2="112" y2="186"/></g>
+    <ellipse cx="70" cy="125" rx="34" ry="44" fill="url(#glow)"/>
+    <path d="M52,105 Q70,82 90,105 Q100,128 80,148 Q68,156 58,145 Q42,128 52,105z" fill="#ff6b6b"/>
+    <path d="M62,108 Q64,128 56,146" stroke="#c0392b" fill="none" stroke-width="5" opacity=".6"/>
+    <text x="70" y="262" text-anchor="middle" fill="#333" font-weight="700">cabeza a la izquierda</text>
+  </g>
+  <!-- vista derecha -->
+  <g transform="translate(880,125)">
+    <rect x="0" y="0" width="140" height="240" rx="10" fill="#222"/>
+    <rect x="10" y="12" width="120" height="216" fill="#05070a"/>
+    <rect x="28" y="56" width="70" height="130" fill="none" stroke="#2b5c75"/>
+    <g stroke="#2b5c75"><line x1="10" y1="12" x2="28" y2="56"/><line x1="130" y1="12" x2="98" y2="56"/><line x1="10" y1="228" x2="28" y2="186"/><line x1="130" y1="228" x2="98" y2="186"/></g>
+    <ellipse cx="70" cy="125" rx="34" ry="44" fill="url(#glow)"/>
+    <path d="M50,105 Q70,82 88,105 Q98,128 82,148 Q70,156 60,145 Q40,128 50,105z" fill="#ff6b6b"/>
+    <path d="M80,108 Q84,128 78,146" stroke="#c0392b" fill="none" stroke-width="5" opacity=".6"/>
+    <text x="70" y="262" text-anchor="middle" fill="#333" font-weight="700">cabeza a la derecha</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="700" y="410">• La pantalla es una «ventana» a una caja: al mover</text>
+    <text x="712" y="426">la cabeza ves el órgano desde otro ángulo.</text>
+    <text x="700" y="446">• Mismo truco de perspectiva que el ELF-MN1,</text>
+    <text x="712" y="462">pero sin lente lenticular (sin estéreo).</text>
+    <text x="700" y="482">• 1 persona a la vez (como el de Sony).</text>
+    <text x="700" y="502">• La orientación sigue a MRAnalyzer; la cámara</text>
+    <text x="712" y="518">añade el punto de vista de quien mira.</text>
+  </g>
+
+  <!-- ============ PANEL 3: PIEZAS ============ -->
+  <text x="1070" y="104" font-size="16" font-weight="700" fill="#222">③ Piezas</text>
+  <g font-size="12.5" fill="#222">
+    <g font-weight="700" fill="#fff" font-size="12">
+      <circle cx="1080" cy="128" r="10" fill="#e8590c"/><text x="1080" y="132" text-anchor="middle">1</text>
+      <circle cx="1080" cy="190" r="10" fill="#e8590c"/><text x="1080" y="194" text-anchor="middle">2</text>
+      <circle cx="1080" cy="252" r="10" fill="#e8590c"/><text x="1080" y="256" text-anchor="middle">3</text>
+      <circle cx="1080" cy="314" r="10" fill="#e8590c"/><text x="1080" y="318" text-anchor="middle">4</text>
+      <circle cx="1080" cy="362" r="10" fill="#e8590c"/><text x="1080" y="366" text-anchor="middle">5</text>
+    </g>
+    <text x="1098" y="132" font-weight="700">Cuña impresa</text><text x="1098" y="148" fill="#555">PLA negro mate, 2 mitades;</text><text x="1098" y="162" fill="#555">ranura para cables por detrás</text><text x="1098" y="176" fill="#555">(imanes en la tapa trasera)</text>
+    <text x="1098" y="194" font-weight="700">Pantalla 7" 1024×600</text><text x="1098" y="210" fill="#555">en vertical, inclinada 45°;</text><text x="1098" y="224" fill="#555">HDMI + USB al PC</text><text x="1098" y="238" fill="#555">(2º monitor)</text>
+    <text x="1098" y="256" font-weight="700">Cámara USB</text><text x="1098" y="272" fill="#555">en el borde superior, mirando</text><text x="1098" y="286" fill="#555">al público; detecta la cara</text><text x="1098" y="300" fill="#555">y la posición de los ojos</text>
+    <text x="1098" y="318" font-weight="700">Controladora</text><text x="1098" y="334" fill="#555">detrás de la pantalla</text><text x="1098" y="348" fill="#555">(viene con ella)</text>
+    <text x="1098" y="366" font-weight="700">Base de metacrilato</text><text x="1098" y="382" fill="#555">transparente 2 mm, como el</text><text x="1098" y="396" fill="#555">ELF-MN1 (opcional)</text>
+  </g>
+  <rect x="1070" y="420" width="290" height="150" rx="10" fill="#fff" stroke="#ccc"/>
+  <text x="1086" y="444" font-weight="700" fill="#222">v2 frente a v1 (cristal)</text>
+  <g font-size="12" fill="#333">
+    <text x="1086" y="466"><tspan fill="#2f8f4e" font-weight="700">+</tspan> se parece al ELF-MN1</text>
+    <text x="1086" y="484"><tspan fill="#2f8f4e" font-weight="700">+</tspan> profundidad real al moverte</text>
+    <text x="1086" y="502"><tspan fill="#2f8f4e" font-weight="700">+</tspan> imagen nítida, a plena luz</text>
+    <text x="1086" y="520"><tspan fill="#2f8f4e" font-weight="700">+</tspan> sin cristales que cortar</text>
+    <text x="1086" y="538"><tspan fill="#c92a2a" font-weight="700">−</tspan> 1 persona; no «flota» en el aire</text>
+    <text x="1086" y="556"><tspan fill="#c92a2a" font-weight="700">−</tspan> sin estéreo (cada ojo ve igual)</text>
+  </g>
+
+  <!-- ============ PANEL 4: FLUJO ============ -->
+  <line x1="40" y1="690" x2="1360" y2="690" stroke="#ddd"/>
+  <text x="40" y="722" font-size="16" font-weight="700" fill="#222">④ Cómo se sincroniza con MRAnalyzer</text>
+  <g font-size="12.5">
+    <rect x="40" y="745" width="220" height="96" rx="10" fill="#e7f1ff" stroke="#3b6fb6"/>
+    <text x="150" y="770" text-anchor="middle" font-weight="700">MRAnalyzer (PC)</text>
+    <text x="150" y="790" text-anchor="middle" fill="#333">visor3d.js: modelo y</text>
+    <text x="150" y="806" text-anchor="middle" fill="#333">su orientación</text>
+    <text x="150" y="824" text-anchor="middle" fill="#666" font-size="11">(lo que mueves con el ratón)</text>
+
+    <rect x="40" y="870" width="220" height="80" rx="10" fill="#e6f8fd" stroke="#1d7fa6"/>
+    <text x="150" y="895" text-anchor="middle" font-weight="700">Cámara USB de la caja</text>
+    <text x="150" y="915" text-anchor="middle" fill="#333">MediaPipe (en el navegador):</text>
+    <text x="150" y="931" text-anchor="middle" fill="#333">posición 3D de los ojos</text>
+
+    <rect x="330" y="790" width="330" height="110" rx="10" fill="#e9f8ee" stroke="#2f8f4e"/>
+    <text x="495" y="815" text-anchor="middle" font-weight="700">Ventana «Espacial»</text>
+    <text x="495" y="835" text-anchor="middle" fill="#333">pantalla completa en el 2º monitor</text>
+    <text x="495" y="851" text-anchor="middle" fill="#333">proyección «fuera de eje» con las 4 esquinas</text>
+    <text x="495" y="867" text-anchor="middle" fill="#333">reales de la pantalla y la posición del ojo</text>
+    <text x="495" y="885" text-anchor="middle" fill="#666" font-size="11">+ caja virtual de fondo, sombras y rejilla</text>
+
+    <rect x="730" y="790" width="200" height="110" rx="10" fill="#f3f3f3" stroke="#555"/>
+    <text x="830" y="820" text-anchor="middle" font-weight="700">Pantalla 7" a 45°</text>
+    <text x="830" y="842" text-anchor="middle" fill="#333">60 fps, sin firmware</text>
+    <text x="830" y="860" text-anchor="middle" fill="#333">HDMI: imagen</text>
+    <text x="830" y="878" text-anchor="middle" fill="#333">USB: alimentación</text>
+
+    <rect x="1000" y="790" width="180" height="110" rx="10" fill="#fff1e8" stroke="#e8590c"/>
+    <text x="1090" y="835" text-anchor="middle" font-weight="700">Tú</text>
+    <text x="1090" y="855" text-anchor="middle" fill="#333">ves el órgano «dentro»</text>
+    <text x="1090" y="871" text-anchor="middle" fill="#333">de la caja</text>
+  </g>
+  <g stroke="#444" stroke-width="2" marker-end="url(#fl)">
+    <path d="M262,793 L300,793 L300,825 L326,825" fill="none"/>
+    <path d="M262,910 L300,910 L300,870 L326,870" fill="none"/>
+    <line x1="662" y1="845" x2="726" y2="845"/>
+    <line x1="932" y1="845" x2="996" y2="845"/>
+  </g>
+  <path d="M1180,880 Q1250,960 262,935" fill="none" stroke="#e8590c" stroke-dasharray="5 4" marker-end="url(#flc)"/>
+  <text x="1230" y="950" fill="#e8590c" font-size="11" text-anchor="end">te mueves → la cámara lo ve</text>
+  <text x="40" y="990" fill="#888" font-size="11">v2 para iterar. Estéreo real sin gafas (como Sony) requeriría una lámina lenticular calibrada al píxel sobre una pantalla 4K: fuera del presupuesto de prueba; se puede intentar en una v3.</text>
+</svg>
