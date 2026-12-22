@@ -1,0 +1,1 @@
+P=../venv/bin/python; $P grupos.py g; ($P fino.py g & for i in 0 1; do OMP_NUM_THREADS=2 $P lados.py $i & done; wait); for i in 0 1; do $P fino.py $i & done; wait; $P fino.py f; $P unir.py; $P despejar.py final2.npy final3.npy; $P bases.py; $P despejar.py final4.npy final5.npy
